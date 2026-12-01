@@ -1,0 +1,73 @@
+{
+  "config": {
+    "data_dir": "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\V5\\data",
+    "output_root": "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_scenario",
+    "seed": 42,
+    "hidden": 96,
+    "layers": 2,
+    "batch": 64,
+    "epochs": 30,
+    "lr": 0.001,
+    "seq_len": 24,
+    "device": "cpu",
+    "infer_batch": 512,
+    "num_workers": 0,
+    "train_end": "2019-07-02 12:00:00",
+    "holdout_end": "2019-12-31 23:00:00",
+    "test_start": "2020-01-01 00:00:00",
+    "test_end": "2020-06-27 00:00:00",
+    "case_start": "2020-03-16 00:00:00",
+    "case_hours": 48,
+    "run_xgboost": false,
+    "xgb_estimators": 300,
+    "xgb_depth": 4,
+    "xgb_lr": 0.05
+  },
+  "windows": {
+    "lockdown_primary": [
+      "2020-03-26",
+      "2020-05-13"
+    ],
+    "before_intervention": [
+      "2020-01-01",
+      "2020-03-12"
+    ],
+    "transition": [
+      "2020-03-12",
+      "2020-03-26"
+    ],
+    "reopening": [
+      "2020-05-13",
+      "2020-06-27"
+    ],
+    "all_complete_2020H1": [
+      "2020-01-01",
+      "2020-06-27"
+    ]
+  },
+  "sector_source": "https://wecpanama.org/wp-content/uploads/2017/12/plan-energetico-nacional-edicion-ira-julio-2016.pdf#page=82",
+  "sector_labels": [
+    "residential",
+    "commercial_public_other",
+    "industrial"
+  ],
+  "sector_gwh_2014": [
+    2528.3,
+    4829.0,
+    465.2
+  ],
+  "commercial_share_of_group": 0.698322634085732,
+  "level_grid": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "lookback_complete_days": 7,
+  "shape_scale": 0.7210639048023775,
+  "scope": "Retrospective replay on previously inspected 2020H1. 2014 sales shares exclude network losses and are structural priors, not 2020 hourly ground truth.",
+  "primary_metric": "near_peak_mae_mw",
+  "baseline_run": "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_event_twin_6x6x9\\panama_event_20261130_211147_0fadfd",
+  "changes": "Scale sector effective device counts/power on training only, blend the public/noncommercial portion toward its regular profile and replay the same lagged 7-day adaptation. One hourly twin feature."
+}

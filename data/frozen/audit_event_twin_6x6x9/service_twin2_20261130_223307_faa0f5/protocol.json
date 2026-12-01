@@ -1,0 +1,21 @@
+{
+  "old_run": "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_event_twin_6x6x9\\sector_twin3_20261130_220032_4e09a9",
+  "checkpoint_sha256": "70e26722ea7b974f65cb9a96bf486698b3bb9e6cf69df50f01ec643680dcba75",
+  "commercial_fractions": {
+    "照明": 0.15,
+    "空调_制冷": 0.15,
+    "烹饪": 0.4,
+    "热水": 0.4,
+    "电子设备": 0.15,
+    "洗衣烘干": 0.4
+  },
+  "trailing_simulated_hours": 168,
+  "event_start": "2020-03-21 00:00:00",
+  "acceptance_tolerances": {
+    "near_peak_mae_mw": 0.45,
+    "mape_pct": 0.04,
+    "evening_under_mw": 0.95
+  },
+  "scope": "Previously inspected 2020H1 historical replay; no independent prospective validation.",
+  "provenance": "Fractions are fixed engineering assumptions. No fitting to event targets. The V18 model and scaler are frozen."
+}

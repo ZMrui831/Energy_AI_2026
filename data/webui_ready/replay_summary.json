@@ -1,0 +1,96 @@
+{
+  "id": "panama_load_change_replay_2020",
+  "label": "负荷变化期历史回放",
+  "menu_default_enabled": false,
+  "start": "2020-03-26 00:00:00",
+  "end_inclusive": "2020-05-12 23:00:00",
+  "n_hours": 1152,
+  "n_days": 48,
+  "clock": "源数据巴拿马本地钟点，无时区后缀，前端保留原钟点",
+  "point_metrics": {
+    "no_twin_mw": {
+      "mape_pct": 2.6602772474038163,
+      "mae_mw": 28.670687508680558,
+      "rmse_mw": 34.884672101672365,
+      "peak_size_mae_mw": 20.887845833333312,
+      "true_peak_hour_mae_mw": 38.75317708333333,
+      "near_peak_mae_mw": 31.828422012578613,
+      "peak_time_error_h": 4.125
+    },
+    "service_twin_mw": {
+      "mape_pct": 2.446039903402477,
+      "mae_mw": 26.36795043402778,
+      "rmse_mw": 32.04010101567558,
+      "peak_size_mae_mw": 17.102456249999992,
+      "true_peak_hour_mae_mw": 32.72698125,
+      "near_peak_mae_mw": 28.985541509433965,
+      "peak_time_error_h": 4.166666666666667
+    },
+    "peak20_mw": {
+      "mape_pct": 2.2544086762300615,
+      "mae_mw": 24.07811396918403,
+      "rmse_mw": 30.143880295422203,
+      "peak_size_mae_mw": 12.048624166666636,
+      "true_peak_hour_mae_mw": 18.91168328125001,
+      "near_peak_mae_mw": 21.0648202264151,
+      "peak_time_error_h": 2.5625
+    }
+  },
+  "interval_coverage": {
+    "lstm_raw_one_sided": {
+      "covered_hours": 833,
+      "pct": 72.30902777777777
+    },
+    "shifted_lstm_one_sided": {
+      "covered_hours": 899,
+      "pct": 78.03819444444444
+    },
+    "calibrated_one_sided": {
+      "covered_hours": 1057,
+      "pct": 91.75347222222223
+    },
+    "calibrated_central": {
+      "covered_hours": 1048,
+      "pct": 90.97222222222223
+    }
+  },
+  "reserve_replay": {
+    "strategies": {
+      "A": {
+        "label": "无孪生点预测＋均匀备用",
+        "supply_coverage_pct": 73.35069444444444,
+        "gap_hours": 307,
+        "gap_mwh": 4166.283957177304,
+        "max_gap_mw": 47.86603432042284
+      },
+      "B": {
+        "label": "孪生与峰值校正＋均匀备用",
+        "supply_coverage_pct": 82.72569444444444,
+        "gap_hours": 199,
+        "gap_mwh": 2147.614650561971,
+        "max_gap_mw": 40.70246633111765
+      },
+      "C": {
+        "label": "同一校正点预测＋区间逐时备用",
+        "supply_coverage_pct": 91.75347222222221,
+        "gap_hours": 95,
+        "gap_mwh": 865.9968085948323,
+        "max_gap_mw": 33.99030000000005
+      }
+    },
+    "shared_budget_mw_h": 28926.252595730384,
+    "b_to_c_gap_reduction_pct": 59.676340987512575,
+    "b_to_c_extra_covered_hours": 104,
+    "cap_mw": 60,
+    "scope": "当日完整预测评分上的等量备用历史回放，缺口为模拟值"
+  },
+  "ppt_examples": {
+    "peak": [
+      "2020-04-16",
+      "2020-04-17"
+    ],
+    "reserve": [
+      "2020-05-05"
+    ]
+  }
+}

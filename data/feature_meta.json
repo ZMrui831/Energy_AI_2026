@@ -1,0 +1,28 @@
+{
+  "n_rows": 47880,
+  "n_features_candidate": 30,
+  "n_features_final": 15,
+  "time_range": ["2015-01-10 01:00:00", "2020-06-27 00:00:00"],
+  "groups": {
+    "A_日历": ["hour_sin", "hour_cos", "dow_sin", "dow_cos", "month_sin", "month_cos", "is_weekend", "is_holiday", "school_period"],
+    "B_负荷动力学": ["lag_1", "lag_2", "lag_24", "lag_48", "lag_168", "roll_mean_24", "roll_max_24"],
+    "C_热力学": ["temp_ma24", "CDD", "HDD", "enthalpy", "THI"],
+    "D_气象外生": ["era5_temp_san", "era5_temp_dav", "era5_rh_toc", "era5_dewpoint_toc", "era5_precip_toc", "era5_rad_toc", "era5_cloud_toc", "era5_pressure_toc", "era5_wind_toc"]
+  },
+  "final_features": ["hour_sin", "hour_cos", "dow_sin", "dow_cos", "month_sin", "month_cos", "is_weekend", "is_holiday", "lag_1", "lag_2", "lag_24", "lag_48", "lag_168", "roll_mean_24", "roll_max_24"],
+  "ablation_result": {
+    "note": "2 窗口 LSTM 分位数消融，hidden 48 / batch 256 / epochs 20 / 种子 42，2026-09-14",
+    "A_9":   {"2019H1": 2.450, "2020H1": 3.805},
+    "A+B_16": {"2019H1": 1.584, "2020H1": 2.989},
+    "A+B+C_21": {"2019H1": 1.830, "2020H1": 3.074},
+    "A+B+C+D_29": {"2019H1": 1.680, "2020H1": 3.719},
+    "A+B+C+D_noschool_28": {"2020H1": 2.780},
+    "conclusion": "最优为 A+B（16 维）；C/D 组两窗口均无增益或负贡献，school_period 为负贡献，最终定稿 A(8)+B(7)=15 维，待补测 A+B_noschool 确认"
+  },
+  "notes": [
+    "HDD 恒为 0（巴拿马热带），已剔除",
+    "school_period 消融实证负贡献（2020H1 29→28 维 MAPE 3.719→2.780）",
+    "C/D 组在 GBDT 初筛有贡献但在 LSTM 分位数下负贡献，差异作为申报书讨论点",
+    "2020H1 覆盖率 65-74% 低于 2019H1 87-90%，COVID 分布漂移致 Split Conformal 覆盖不足，作为局限讨论"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_cqr\\2019H2_DT_20261125_162324\\hourly_test_cqr.csv",
+  "start": "2019-10-02 00:00",
+  "end": "2019-10-08 23:00",
+  "n": 168,
+  "columns": [
+    "y",
+    "q50",
+    "L_cqr",
+    "U_cqr"
+  ],
+  "note": "Independent rerun, not original V5 1.37% aggregate. No selective optimization or interval widening for this figure."
+}

@@ -1,0 +1,69 @@
+{
+  "window": "2019H2",
+  "protocol": "v3-compatible training target count; continuous full-hour boundaries; train-only scalers",
+  "rows_raw": 43607,
+  "targets": 43583,
+  "feature_cols": [
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "is_weekend",
+    "is_holiday",
+    "lag_1",
+    "lag_2",
+    "lag_24",
+    "lag_48",
+    "lag_168",
+    "roll_mean_24",
+    "roll_max_24",
+    "dt24"
+  ],
+  "scaler_fit": {
+    "start": "2015-01-10 01:00:00",
+    "end": "2019-01-17 22:00:00",
+    "rows": 35254,
+    "max_lt_calib_target": true
+  },
+  "hyper": {
+    "seed": 42,
+    "hidden": 96,
+    "batch": 64,
+    "epochs": 30,
+    "learning_rate": 0.001,
+    "sequence_length": 24,
+    "alpha": 0.1,
+    "eps_ratio": 0.01
+  },
+  "eps_mw": 11.5744525,
+  "forecast_task": "historical one-step forecast with observed past loads",
+  "macro_boundary": "Existing dt_evo annual scenario parameters retained; not a strict as-of macro-data forecast",
+  "unit": "Hourly source values interpreted as hourly average MW; MAPE unchanged",
+  "environment": {
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "torch": "2.13.0+cpu"
+  },
+  "data_sha256": {
+    "feature_matrix.csv": "02baea1e9c142a65f47a0eb6a56444cc479a1309ccb0b218773c1b60e5fad121",
+    "feature_meta.json": "1f416ed7200a2d3b09f48ad0121c220d3244378125841a65133a3ca2070c4b89",
+    "dt_evo.csv": "48bd724ffd8d9ed1c049ce4f211c919365c1128f4aaa26d5e92469e0538487d9"
+  },
+  "train": {
+    "start": "2015-01-11 01:00:00",
+    "end": "2019-01-17 22:00:00",
+    "n": 35230
+  },
+  "calib": {
+    "start": "2019-01-17 23:00:00",
+    "end": "2019-06-30 23:00:00",
+    "n": 3937
+  },
+  "test": {
+    "start": "2019-07-01 00:00:00",
+    "end": "2019-12-31 23:00:00",
+    "n": 4416
+  }
+}

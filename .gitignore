@@ -1,0 +1,21 @@
+# Virtual environments
+.venv/
+venv/
+
+# Secrets / local env files (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+.vscode/
+
+# Exclude competition proposal Word document (public repo)
+*.docx

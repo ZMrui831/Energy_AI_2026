@@ -1,0 +1,35 @@
+{
+  "window": "2019H2",
+  "method": "normalized CQR, nonnegative clipped score, expansion-only",
+  "alpha": 0.1,
+  "eps_mw": 11.5744525,
+  "k": 3545,
+  "k_raw": 3545,
+  "n_cal": 3937,
+  "w_hat": 0.004799887862486646,
+  "attainable": true,
+  "cross_rule": "lo=min(q10,q90); hi=max(q10,q90); q50 unchanged",
+  "calib_coverage": 0.9004318008636018,
+  "test_coverage": 0.8727355072463768,
+  "n_test": 4416,
+  "test_mean_width_mw": 53.46759644471125,
+  "test_mean_normalized_width": 0.042787184644794196,
+  "test_interval_score": 86.95502160376587,
+  "crossing_calib": {
+    "n": 3937,
+    "q10_gt_q50": 0,
+    "q50_gt_q90": 0,
+    "q10_gt_q90": 0,
+    "any_order_violation": 0,
+    "L_gt_U": 0
+  },
+  "crossing_test": {
+    "n": 4416,
+    "q10_gt_q50": 0,
+    "q50_gt_q90": 0,
+    "q10_gt_q90": 0,
+    "any_order_violation": 0,
+    "L_gt_U": 0
+  },
+  "q50_sha256": "97c915ba50dabacc4d6e0b86a78355c8b673e8fa85220b499104b3ee19605e22"
+}

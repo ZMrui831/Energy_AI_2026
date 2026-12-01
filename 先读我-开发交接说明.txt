@@ -1,0 +1,68 @@
+﻿城市脉搏 WebUI 开发交接说明
+打包日期：2026-11-27
+
+一、底稿与打包范围
+本包的WebUI原样来自刚才启动的网站目录 D:/Desktop/城市脉搏_辅佐材料/webui。
+保留前端、FastAPI后端、业务缓存、测试、依赖清单、启动脚本、现有模型文件。
+业务所需的webui/cache完整保留，排除的是__pycache__等临时运行文件。
+未包含真实.env、API密钥、临时日志、Python虚拟环境和无关图片/视频/PPT。
+
+二、目录
+webui/app：API、模型推理、特征、数字孪生、情景模拟、聊天/Agent。
+webui/frontend：HTML、JS和本地化Vue/ECharts资源。
+webui/cache：历史预测、孪生曲线、聚合指标和主数据缓存。
+webui/models：原提交包内模型目录；含预测模型副本及Qwen配置/分词器。
+models/v3_deploy.pth：预测权重实体文件，满足config.py与start.bat的相对路径要求。
+data：从资料汇总V5/data补齐的原始及派生CSV/JSON，供开发/追溯使用；不是新实验。
+data/frozen：补充实验冻结产物归档（含 2019H2 归一化 CQR 及 18–23 号封控期实验结果与 EvolvingTwin.pth 检查点）。
+data/ppt_cases：补充实验配套 PPT 第 10、13 页示例数据。
+data/webui_ready：48 天负荷变化期可选历史回放静态数据（replay_hourly.csv、reserve_daily.csv、replay_summary.json）。
+后端：原辅佐材料中的数据管道、孪生与训练脚本，作为开发参考。
+后端/补充实验：补充实验增量包合并后的代码、Notebook（03、19–23 号）、审核说明及 source_manifest.json。
+原始说明：原提交包说明留档，历史指标和依赖描述不能代替本交接说明。
+文件清单-SHA256.json：每个交付文件的大小、来源和哈希。
+
+三、启动
+解压整个文件夹后，保留webui与models同级关系；不要仅复制webui文件夹。
+推荐Python 3.11或3.12，并单独建立虚拟环境；实际打包机环境版本见运行环境参考.json。
+在webui目录执行：
+    python -m pip install -r requirements-web.txt
+    python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
+也可使用webui/start.bat（前提是python命令指向已安装依赖的环境）。
+访问 http://127.0.0.1:8001 ，健康接口为 /api/health 。
+本包预测权重位于上级models目录，是普通文件，不依赖本机软链接或绝对路径。
+若本机出现OpenMP重复加载错误，应先排查依赖环境；本次运行环境曾使用KMP_DUPLICATE_LIB_OK=TRUE兼容启动。
+
+四、可选功能
+云端Agent：复制webui/.env.example为.env，由接收者填写自己的API密钥；不附发送者密钥。
+Qwen：当前本地目录只有配置和分词器，没有model.safetensors等大模型权重。
+可运行根目录download_model.bat下载（约1GB，需要网络），并安装transformers/accelerate等可选依赖。
+预测、孪生和情景模拟不依赖Qwen权重；Qwen功能未就绪不代表整个网站无法运行。
+下载脚本、依赖和云端接口均保留原样，第三方版本/联网可用性需开发者自行确认。
+
+五、开发入口与建议
+前端主逻辑：webui/frontend/static/js/app.js；页面入口：webui/frontend/index.html。
+API入口：webui/app/main.py；路径/指标配置：webui/app/config.py。
+推理：forecast.py、features.py、model.py、state.py；孪生：dt_engine.py。
+Agent与网页研究：agent.py、web_research.py；原有测试在webui/tests。
+requirements-web.txt是核心运行依赖，不是完整的训练/科研环境。
+不要为了界面美化重新生成缓存、重训权重或改动实验数字；这些应单独版本化。
+
+六、必须交代的现有口径问题（源码与缓存原样保留，未在打包时修复）
+1. 总览中90.5%覆盖率来自已确认有数组广播错误的旧统计，不能作为经过验证的成效。
+2. 原V5四窗口平均MAPE约1.37%有独立的点预测统计；不能据此证明旧覆盖率正确。
+3. 历史回放、部署权重、总览成绩并非完全同一实验；不要直接混用覆盖率与点预测指标。
+4. 提交WebUI的dt24是滞后24小时的孪生值，V5成绩实验使用24小时滚动均值；改前应明确版本。
+5. data中的V5参考文件、后端脚本与实际WebUI链路不是一次重新验证的统一流水线。
+6. 模拟削峰/节能属于模型情景试算，不等于现实城市实测节能。
+7. 原始README/运行说明中仍有旧覆盖率、路径、依赖拼写等历史问题，供追溯，不应照搬成验收结论。
+
+七、验证
+打包后在独立端口对交接目录做启动检查，并检查ZIP完整性；结果写入交接验收.json。
+不会自动安装依赖、自动下载大模型、联网调用付费API、修改源码或运行训练。
+
+八、补充实验合并说明（2026-12-01）
+1. 已将补充实验增量包按类别合并至本目录：frozen/ → data/frozen/，ppt_cases/ → data/ppt_cases/，webui_ready/ → data/webui_ready/，code/ 及说明清单 → 后端/补充实验/；原增量包目录及临时 __pycache__ 已清理。
+2. 后端/s3_1_evolver.py 已同步更新为补充实验包中注释与类型注解更完整的版本（核心演化计算逻辑不变）；后端/补充实验/experiments/ 内保留完整配套的 dt_engine.py（固定人群比例版）与 s3_1_evolver.py 供复现。
+3. 后端/补充实验/ 下 .py 脚本的 Windows 绝对路径已改为本地相对路径，可在根目录直接运行 `python 后端/补充实验/build_replay.py --check`；.ipynb、data/frozen/（含 21 号开发参考）及 data/ppt_cases/ 均保持逐字节留档。
+4. webui/ 目录及 data/ 下原有 V5 数据（predictions_2020H1.csv、final_results_v3.csv 等）完全未改动；48 天负荷变化期回放口径（data/webui_ready/replay_summary.json）与 V5 四窗口平均口径需严格区分，不得混拼。

@@ -1,0 +1,83 @@
+{
+  "split_idx": 38436,
+  "n_val": 3841,
+  "model_file": "v3_deploy.pth",
+  "input_size": 17,
+  "feature_size": 16,
+  "hidden_size": 96,
+  "half_width_mean": 0.311325,
+  "coverage": 0.90475,
+  "coverage_range_pct": [88.9, 91.6],
+  "mae": 15.59,
+  "rmse": 22.9725,
+  "mape": 1.36725,
+  "covid_window_mape": 1.846,
+  "results_file": "final_results_v3.csv",
+  "ablation": {
+    "baseline_mape_mean": 1.4695,
+    "evolving_dt_mape_mean": 1.36725,
+    "windows": ["2018H2", "2019H1", "2019H2", "2020H1"]
+  },
+  "corr_static": 0.5054,
+  "corr_evolving": 0.5476,
+  "lr_coef": 1.1780055079573943,
+  "lr_intercept": 874.0679139324966,
+  "savings": {
+    "annual": {
+      "mw": 32.1,
+      "pct": 12.5,
+      "label": "全年",
+      "hours": 48045
+    },
+    "high": {
+      "mw": 42.5,
+      "pct": 15.6,
+      "label": "高温季6-8月",
+      "hours": 11665
+    },
+    "real_summer": {
+      "mw": 19.5,
+      "pct": 8.2,
+      "label": "12-2月窗口",
+      "hours": 12212
+    }
+  },
+  "cohorts": [
+    "上班族",
+    "学生",
+    "老年人",
+    "居家办公",
+    "商业服务",
+    "工业人口"
+  ],
+  "cohort_ratios": {
+    "上班族": 0.31,
+    "学生": 0.18,
+    "老年人": 0.15,
+    "居家办公": 0.08,
+    "商业服务": 0.16,
+    "工业人口": 0.12
+  },
+  "device_power": {
+    "照明": 15,
+    "空调_制冷": 800,
+    "空调_制热": 1200,
+    "冰箱": 100,
+    "烹饪": 500,
+    "热水": 300,
+    "电子设备": 50,
+    "洗衣烘干": 400,
+    "工业设备": 2000
+  },
+  "cohort_populations": {
+    "上班族": 170500,
+    "学生": 99000,
+    "老年人": 82500,
+    "居家办公": 44000,
+    "商业服务": 88000,
+    "工业人口": 66000
+  },
+  "ac_cool_threshold": 26,
+  "ac_heat_threshold": 18,
+  "n_total": 48045
+}

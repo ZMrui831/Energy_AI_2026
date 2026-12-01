@@ -1,0 +1,317 @@
+{
+  "code/experiments/03-2019H2-归一化CQR-独立校准.ipynb": {
+    "bytes": 43095,
+    "sha256": "64a4cfb13d5ebcb5f6f06a77998ce073176e754bb8205ab4507ad111413bc7d3",
+    "source": "03-2019H2-归一化CQR-独立校准.ipynb"
+  },
+  "code/experiments/19-商业公共组分时修正-两组对照.ipynb": {
+    "bytes": 5542,
+    "sha256": "1ea1dbfae2c28b6a66a5e718944c8fa1c3eafa7ee2ace9b68287d3ee26fa52f2",
+    "source": "19-商业公共组分时修正-两组对照.ipynb"
+  },
+  "code/experiments/20-封控期峰值大小专项校正.ipynb": {
+    "bytes": 4868,
+    "sha256": "193ac1a0a754bf81bac3bbc67d51ca6629f655e2e7ea3704cb9a10ad8fdc9ada",
+    "source": "20-封控期峰值大小专项校正.ipynb"
+  },
+  "code/experiments/21-封控窗口20号-覆盖备用与误报.ipynb": {
+    "bytes": 23834,
+    "sha256": "4b171dd3e02b6c43afddcabb2b51424ff4a35184fff3ff3ab10b8b0a6969c6cd",
+    "source": "21-封控窗口20号-覆盖备用与误报.ipynb"
+  },
+  "code/experiments/22-封控窗口20号-LSTM原生分位数检验.ipynb": {
+    "bytes": 18087,
+    "sha256": "4a6c9b72ec6525681b7d02d182ecac59e9cbfb30c25bc790c3d618002299ad1e",
+    "source": "22-封控窗口20号-LSTM原生分位数检验.ipynb"
+  },
+  "code/experiments/23-三阶段对照-峰值精度与区间备用.ipynb": {
+    "bytes": 75149,
+    "sha256": "15b39ed2f1abb104c3648a5ae3a335b9a08aed94a23efa18ca29b233581af54b",
+    "source": "23-三阶段对照-峰值精度与区间备用.ipynb"
+  },
+  "code/experiments/23-实验详细说明与第三方审核任务.txt": {
+    "bytes": 9374,
+    "sha256": "c90f73b226f37d2ec742a42770de14e8ae59b7a764329a55f8cdb083976da62a",
+    "source": "23-实验详细说明与第三方审核任务.txt"
+  },
+  "code/experiments/dt_engine.py": {
+    "bytes": 14047,
+    "sha256": "ea03783b0fe689d3773c2851c74f1826ff0e5e744341f3927abc6d64a93a4b6b",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/dt_engine.py"
+  },
+  "code/experiments/panama_adaptive_twin.py": {
+    "bytes": 10950,
+    "sha256": "4e810dae092ee45b679ffbf07c9444b8d1a896e45959f661e2f6a71d8af19189",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/panama_adaptive_twin.py"
+  },
+  "code/experiments/panama_event_twin_2020h1.py": {
+    "bytes": 21294,
+    "sha256": "60c8268ae83192b62c7a2fcf6761ab2822a743303a610fac1d75be4e01d63c6e",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/panama_event_twin_2020h1.py"
+  },
+  "code/experiments/panama_hourly_twin_2020h1.py": {
+    "bytes": 12998,
+    "sha256": "1371b1fa33002057b60586e4edab5b8f64d029a97ddabe083f5ef62980fb795a",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/panama_hourly_twin_2020h1.py"
+  },
+  "code/experiments/panama_peak20.py": {
+    "bytes": 9369,
+    "sha256": "2b19c5374ea7bc4d8be15a45a6eee0f9ae9c3cb34f2908f2856b0f93c803c2a0",
+    "source": "panama_peak20.py"
+  },
+  "code/experiments/panama_sector_twin.py": {
+    "bytes": 10802,
+    "sha256": "57c2f451040655bf5ec01983470be1f965bcd6efe860dc10ed381af002ae4605",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/panama_sector_twin.py"
+  },
+  "code/experiments/panama_service_twin.py": {
+    "bytes": 10255,
+    "sha256": "d5b771e6f75065fb05cffccdb380e343e9c07285cc1becbd8657be2397a3cf21",
+    "source": "panama_service_twin.py"
+  },
+  "code/experiments/s3_1_evolver.py": {
+    "bytes": 5314,
+    "sha256": "fbddad83dee4a29b732546e66bba99ff9ea32465f41fe09c095b102c26c1fa87",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/s3_1_evolver.py"
+  },
+  "code/experiments/scenario_2020h1_experiment.py": {
+    "bytes": 24458,
+    "sha256": "cc163bf1a040cbe2e92d5fcefd293c97645bee3c6b29fae733c3471702758244",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/scenario_2020h1_experiment.py"
+  },
+  "code/ppt_cases/prepare_p13_data.py": {
+    "bytes": 2939,
+    "sha256": "f5fb0f2bb21864e96b8f2e030bd019a0bcca5cade97d73a611f195e353b56dff",
+    "source": "prepare_data.py"
+  },
+  "frozen/audit_cqr/2019H2_DT_20261125_162324/comparison.csv": {
+    "bytes": 641,
+    "sha256": "a586b7eab5ac8d3e5704ad1c49a5199dd28d9b1d34a5136003cdb11fda6c557e",
+    "source": "audit_cqr/2019H2_DT_20261125_162324/comparison.csv"
+  },
+  "frozen/audit_cqr/2019H2_DT_20261125_162324/hourly_calib.csv": {
+    "bytes": 385631,
+    "sha256": "8a51ac42b5ae6ff659032a152b2fd4eb24f2cf36b03af39daa5fd122afdb8311",
+    "source": "audit_cqr/2019H2_DT_20261125_162324/hourly_calib.csv"
+  },
+  "frozen/audit_cqr/2019H2_DT_20261125_162324/hourly_test_cqr.csv": {
+    "bytes": 570138,
+    "sha256": "750bcea814b481be8e91f416e4aada234f02836da4bee6d414746d9a6cbb80cd",
+    "source": "audit_cqr/2019H2_DT_20261125_162324/hourly_test_cqr.csv"
+  },
+  "frozen/audit_cqr/2019H2_DT_20261125_162324/params_cqr.json": {
+    "bytes": 963,
+    "sha256": "7ec3a47798bb6f7b11ab84bbbf65c27075b4045d4a85a6a3c894e7ca2f91ede5",
+    "source": "audit_cqr/2019H2_DT_20261125_162324/params_cqr.json"
+  },
+  "frozen/audit_cqr/2019H2_DT_20261125_162324/split.json": {
+    "bytes": 1836,
+    "sha256": "20e47fe141510b7c414bfc05e1316032fa4cfada3c0c9a1ab987222028706a70",
+    "source": "audit_cqr/2019H2_DT_20261125_162324/split.json"
+  },
+  "frozen/audit_event_twin_6x6x9/peak20_20261201_080833_54c722/daily_candidate_hours.csv": {
+    "bytes": 13026,
+    "sha256": "187a769a2f56a472920f79de94a22fb521958c4c95c8e529fd38c75eb323caa1",
+    "source": "audit_event_twin_6x6x9/peak20_20261201_080833_54c722/daily_candidate_hours.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak20_20261201_080833_54c722/daily_history_cutoff.csv": {
+    "bytes": 4032,
+    "sha256": "e17cdae410792ce6db86079468c73f34e63b0f8bd4eab49dcb27b637129b5abd",
+    "source": "audit_event_twin_6x6x9/peak20_20261201_080833_54c722/daily_history_cutoff.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak20_20261201_080833_54c722/daily_peaks.csv": {
+    "bytes": 117347,
+    "sha256": "ca51bdc8fa3b358aa411ff47dad0c926228e899c3db21b4a854b1f0856e1193d",
+    "source": "audit_event_twin_6x6x9/peak20_20261201_080833_54c722/daily_peaks.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak20_20261201_080833_54c722/hourly_predictions.csv": {
+    "bytes": 332045,
+    "sha256": "e694076a5a05a4c64b164783ed5ac36ccce780e88a4cb44cf9c844c31d80f012",
+    "source": "audit_event_twin_6x6x9/peak20_20261201_080833_54c722/hourly_predictions.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak20_20261201_080833_54c722/metrics_three_versions.csv": {
+    "bytes": 1955,
+    "sha256": "0685fec96410ff51d0c65e85189cca0192e8455d1c3aaa3bdc8d31e55cc59ab0",
+    "source": "audit_event_twin_6x6x9/peak20_20261201_080833_54c722/metrics_three_versions.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak20_20261201_080833_54c722/protocol.json": {
+    "bytes": 759,
+    "sha256": "cbb97109fa0b873fc87f4b749995193f940037026808d696873f1fbe283fdb95",
+    "source": "audit_event_twin_6x6x9/peak20_20261201_080833_54c722/protocol.json"
+  },
+  "frozen/audit_event_twin_6x6x9/peak20_20261201_080833_54c722/v19_acceptance.csv": {
+    "bytes": 602,
+    "sha256": "d032c74ac94b6b69ad0ef8fe8fe467514c1f493f2dc79e307d74c4adcfe8f965",
+    "source": "audit_event_twin_6x6x9/peak20_20261201_080833_54c722/v19_acceptance.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak21_20261201_082953_944452/冻结协议.json": {
+    "bytes": 913,
+    "sha256": "6fb7f1ea2fc55b40482a8ba0c22e9636a74105b10292dbb1a37b5a3e3a5d4592",
+    "source": "audit_event_twin_6x6x9/peak21_20261201_082953_944452/冻结协议.json"
+  },
+  "frozen/audit_event_twin_6x6x9/peak21_20261201_082953_944452/备用模拟.csv": {
+    "bytes": 622,
+    "sha256": "a410d4013d81308ed3a22dc821e9a6e881785374ceeb8484f24ec13acd9162db",
+    "source": "audit_event_twin_6x6x9/peak21_20261201_082953_944452/备用模拟.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak21_20261201_082953_944452/提醒与误报.csv": {
+    "bytes": 591,
+    "sha256": "ef147be6a1c32522029913b3e867d9ce5dc3174f55d910b1cd64e54955205ee6",
+    "source": "audit_event_twin_6x6x9/peak21_20261201_082953_944452/提醒与误报.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak21_20261201_082953_944452/覆盖率报告.csv": {
+    "bytes": 980,
+    "sha256": "cb7041d4f084b017d60278b2d7d48e9e56085f085b8ec81d398c466ba1331ee3",
+    "source": "audit_event_twin_6x6x9/peak21_20261201_082953_944452/覆盖率报告.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak21_20261201_082953_944452/逐时上下界_封控全窗.csv": {
+    "bytes": 249011,
+    "sha256": "2f813046c3029f6bf8535820019af61303b0ca57bce6f037fa908dcb3d6eced9",
+    "source": "audit_event_twin_6x6x9/peak21_20261201_082953_944452/逐时上下界_封控全窗.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak21_20261201_082953_944452/逐时决策_评价段.csv": {
+    "bytes": 293436,
+    "sha256": "b551e0c9a24a2c2e0f8150680f30a3ffc544aeadf7c3b0d3a871996ed4248b63",
+    "source": "audit_event_twin_6x6x9/peak21_20261201_082953_944452/逐时决策_评价段.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak22_lstm_quantiles_20261201_123442_196790/LSTM三分位检验.csv": {
+    "bytes": 735,
+    "sha256": "ed34eeeed2427e3431b8828a8bf39a9f31f2bb8ceb4d68ecdfe55fd077822e3e",
+    "source": "audit_event_twin_6x6x9/peak22_lstm_quantiles_20261201_123442_196790/LSTM三分位检验.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak22_lstm_quantiles_20261201_123442_196790/上界对照.csv": {
+    "bytes": 343,
+    "sha256": "88f57227220a0b895d0abc8d0e0ae3264d581450450d42ea316e90a1b18b9fde",
+    "source": "audit_event_twin_6x6x9/peak22_lstm_quantiles_20261201_123442_196790/上界对照.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak22_lstm_quantiles_20261201_123442_196790/冻结协议与复现检查.json": {
+    "bytes": 1299,
+    "sha256": "2e1d7bd812eea32f450243d3c15ca9fea395e027b7b0f630c04aa8a1e0095c84",
+    "source": "audit_event_twin_6x6x9/peak22_lstm_quantiles_20261201_123442_196790/冻结协议与复现检查.json"
+  },
+  "frozen/audit_event_twin_6x6x9/peak22_lstm_quantiles_20261201_123442_196790/备用对照.csv": {
+    "bytes": 860,
+    "sha256": "9d39a8b904a64c32fa5ff94c33d000bcacf2355e0ef7e967df9c5297d9e74f32",
+    "source": "audit_event_twin_6x6x9/peak22_lstm_quantiles_20261201_123442_196790/备用对照.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak22_lstm_quantiles_20261201_123442_196790/逐时分位数与备用.csv": {
+    "bytes": 334517,
+    "sha256": "aff8e837209da3930c703667af00b8f7ad603765e4dacab19d038c3f27d4add9",
+    "source": "audit_event_twin_6x6x9/peak22_lstm_quantiles_20261201_123442_196790/逐时分位数与备用.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/协议.json": {
+    "bytes": 530,
+    "sha256": "b70f3d8400186e10969d57d581c6c08ffa69b46ab36d54e2f649919ee6d8bee4",
+    "source": "audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/协议.json"
+  },
+  "frozen/audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/备用对照.csv": {
+    "bytes": 722,
+    "sha256": "59636cdd1ed72e5f776f247360f5e2a53a72745ee1f8b14493633a5bd3d2b74b",
+    "source": "audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/备用对照.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/校准截止.csv": {
+    "bytes": 15860,
+    "sha256": "78fb55c47c1c9732cf5b09191b4360174ab5cbc2de9e3b7b5d6f62c03a0beed8",
+    "source": "audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/校准截止.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/点预测与峰值.csv": {
+    "bytes": 528,
+    "sha256": "8820269176ed2090907eabe013955261a85663712de42888dd1e404ccf233981",
+    "source": "audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/点预测与峰值.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/覆盖率.csv": {
+    "bytes": 401,
+    "sha256": "1166db9f53fc3def7e90b2697d53121de8df491cf8cb4679f290ca8e7f495301",
+    "source": "audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/覆盖率.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/逐日备用效果.csv": {
+    "bytes": 3560,
+    "sha256": "9cfe27e066d3bcb3eec483b2b8c33e9240e23f144a4e95c651f63662bd4f7a1d",
+    "source": "audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/逐日备用效果.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/逐时明细.csv": {
+    "bytes": 462112,
+    "sha256": "0e52b75b5d7f4c138893ba4855101b1a60f51c2cca5ebb49d6144f60cdda740c",
+    "source": "audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/逐时明细.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/逐项验收.csv": {
+    "bytes": 582,
+    "sha256": "a23c170bdd2c443f4d1365414fa3ae14173e460c955dc9e48155d320282be27b",
+    "source": "audit_event_twin_6x6x9/peak23_three_stage_20261201_124939_268016/逐项验收.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/hourly_predictions.csv": {
+    "bytes": 451458,
+    "sha256": "1232be22036c6681f589855c329aa477449a2b1738988e714611469082f44b20",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/hourly_predictions.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/models/EvolvingTwin.pth": {
+    "bytes": 481349,
+    "sha256": "70e26722ea7b974f65cb9a96bf486698b3bb9e6cf69df50f01ec643680dcba75",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/models/EvolvingTwin.pth"
+  },
+  "frozen/audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/protocol.json": {
+    "bytes": 2183,
+    "sha256": "af0e753a2664bcd87bc4c349b02a944faa38070cef3e5542e76f68d2e0b8515a",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/protocol.json"
+  },
+  "frozen/audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/sector_calibration.csv": {
+    "bytes": 338,
+    "sha256": "1d11d4e1846197ff34889f8f677d204b02be612fecad3db997927773d5f2ea2c",
+    "source": "audit_event_twin_6x6x9/sector_twin3_20261130_220032_4e09a9/sector_calibration.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/hourly_predictions.csv": {
+    "bytes": 417198,
+    "sha256": "b3da7b863eec1e276de1b8db2ee0268c1cb4d9e8b38dba7b51c97035b5eb6864",
+    "source": "audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/hourly_predictions.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/mean_profiles.csv": {
+    "bytes": 8972,
+    "sha256": "6575f88dec2e70421c4f2b7fc0ef6ae6b19b447f3945418740a0be2cc4c65c95",
+    "source": "audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/mean_profiles.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/metrics_two_models.csv": {
+    "bytes": 2952,
+    "sha256": "72313d7e51735a1de31213d6662ea4b9e667878915c49f627d46d41d74679e85",
+    "source": "audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/metrics_two_models.csv"
+  },
+  "frozen/audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/probabilities_hourly_6x6x9.npz": {
+    "bytes": 921229,
+    "sha256": "5ca56d19d189ef2443195f9ba462ae505e276fc0239962e806b01b15e82fc8e9",
+    "source": "audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/probabilities_hourly_6x6x9.npz"
+  },
+  "frozen/audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/protocol.json": {
+    "bytes": 836,
+    "sha256": "1e9688139eeaf1e641b905d5e2c5f16e8077c91417cc0119f4ea1e7554682e73",
+    "source": "audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/protocol.json"
+  },
+  "frozen/audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/v18_regression_check.csv": {
+    "bytes": 356,
+    "sha256": "e13028651b7a2714f0792d0f4eb5da80ddb067c6fbc13b1af3a4de1cdc4c113e",
+    "source": "audit_event_twin_6x6x9/service_twin2_20261130_223307_faa0f5/v18_regression_check.csv"
+  },
+  "ppt_cases/cooling_paired_day.csv": {
+    "bytes": 2719,
+    "sha256": "56dcba67dc6f41732f132ef9c2852878d78584e1e0c3119ca86e5d00044cc958",
+    "source": "cooling_paired_day.csv"
+  },
+  "ppt_cases/dt24_72h.csv": {
+    "bytes": 4203,
+    "sha256": "82e6240a8a04b2943c1903753104f81c66da18ecc8aee33c05446feb2752dfbc",
+    "source": "dt24_72h.csv"
+  },
+  "ppt_cases/paired_data.json": {
+    "bytes": 10299,
+    "sha256": "be5d5e984e8d40330eceab5bf2db9f5c4364d0f5b68a9f49fbd828f1f866113c",
+    "source": "paired_data.json"
+  },
+  "ppt_cases/实际绘图数据-20191002-1008.csv": {
+    "bytes": 21451,
+    "sha256": "eb795ecf43cfb0c0d4a9202a58f58d0cc655c5551c9c21fd9c8ede0d55c52b03",
+    "source": "实际绘图数据-20191002-1008.csv"
+  },
+  "ppt_cases/数据来源.json": {
+    "bytes": 412,
+    "sha256": "0d950ecbad540e2601174fc69f72bb160e92b54555f4981c82c159e676d735f1",
+    "source": "数据来源.json"
+  }
+}

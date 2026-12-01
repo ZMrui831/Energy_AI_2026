@@ -1,0 +1,22 @@
+{
+  "reference": "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_event_twin_6x6x9\\service_twin2_20261130_223307_faa0f5",
+  "start": "2020-03-26 00:00:00",
+  "end_exclusive": "2020-05-13 00:00:00",
+  "history_days": 7,
+  "min_observed_days": 3,
+  "shrink": 0.65,
+  "max_step_mw": 25.0,
+  "prediction_gate_fraction": 0.9,
+  "tolerance": {
+    "near_peak_mae_mw": 0.45,
+    "mape_pct": 0.04,
+    "mae_mw": 0.5,
+    "rmse_mw": 0.5,
+    "evening_absolute_bias_mw": 0.95,
+    "peak_time_mae_hours": 0.1
+  },
+  "changed_hours": 208,
+  "evaluated_hours": 1152,
+  "recommended_for_this_replay": "LSTM_Peak20",
+  "caveat": "Previously inspected historical window. Retrospective acceptance, not an online selector or guarantee."
+}

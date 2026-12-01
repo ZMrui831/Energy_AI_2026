@@ -1,0 +1,3 @@
+tag,window,set,n_feat,epochs,mae,rmse,mape,r2,coverage,half_width,train_samples,test_samples,secs
+SMOKE,2020H1,2020H1,29,5,45.389,63.198,3.971,0.8712,67.31,0.03127,39204,4273,220.6
+SMOKE,2020H1,SMOKE,29,3,63.265,82.207,5.513,0.7821,73.7,0.05142,39204,4273,66.8

@@ -1,0 +1,21 @@
+{
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "packages": {
+    "fastapi": "0.141.1",
+    "uvicorn": "0.52.4",
+    "numpy": "2.5.3",
+    "pandas": "2.3.3",
+    "torch": "2.13.0",
+    "httpx": "0.28.1",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.4.1",
+    "matplotlib": "3.11.2",
+    "transformers": "5.17.0",
+    "accelerate": "1.15.0",
+    "shap": "0.52.0"
+  },
+  "note": "打包机已安装版本参考；不是必须逐项照搬的依赖锁定文件。",
+  "excluded": [
+    "webui\\app\\__pycache__"
+  ]
+}

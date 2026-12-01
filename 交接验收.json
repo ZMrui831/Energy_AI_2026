@@ -1,0 +1,29 @@
+{
+  "port": 18001,
+  "source_code_modified": false,
+  "checks": [
+    {
+      "endpoint": "/",
+      "status": 200,
+      "bytes": 23057
+    },
+    {
+      "endpoint": "/api/metrics",
+      "status": 200,
+      "bytes": 2874
+    },
+    {
+      "endpoint": "/api/predict?mode=history",
+      "status": 200,
+      "bytes": 22078
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "service": "urban-pulse",
+    "version": "2.0.0",
+    "qwen_ready": false,
+    "deepseek_configured": false
+  },
+  "passed": true
+}

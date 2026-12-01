@@ -1,0 +1,17 @@
+{
+  "window_start": "2020-03-26",
+  "window_end_exclusive": "2020-05-13",
+  "hours": 1152,
+  "checkpoint": "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_event_twin_6x6x9\\sector_twin3_20261130_220032_4e09a9\\models\\EvolvingTwin.pth",
+  "checkpoint_sha256": "70e26722ea7b974f65cb9a96bf486698b3bb9e6cf69df50f01ec643680dcba75",
+  "sources": {
+    "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_event_twin_6x6x9\\service_twin2_20261130_223307_faa0f5\\hourly_predictions.csv": "b3da7b863eec1e276de1b8db2ee0268c1cb4d9e8b38dba7b51c97035b5eb6864",
+    "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_event_twin_6x6x9\\peak20_20261201_080833_54c722\\hourly_predictions.csv": "e694076a5a05a4c64b164783ed5ac36ccce780e88a4cb44cf9c844c31d80f012",
+    "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_event_twin_6x6x9\\peak21_20261201_082953_944452\\逐时上下界_封控全窗.csv": "2f813046c3029f6bf8535820019af61303b0ca57bce6f037fa908dcb3d6eced9"
+  },
+  "hourly_reserve_cap_MW": 60.0,
+  "test_only_uses_frozen_predictions_no_training": true,
+  "equal_budget_comparison_uses_within_day_forecast_scores": true,
+  "q50_vs_19_max_abs_MW": 0.00016464843747598934,
+  "shifted_q50_vs_20_max_abs_MW": 0.00016464843747598934
+}

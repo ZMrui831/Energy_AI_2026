@@ -1,0 +1,385 @@
+{
+  "generated_at": "2026-11-30 10:41:34",
+  "model": "deepseek-flash",
+  "case_count": 12,
+  "summary": {
+    "baseline": {
+      "group": "Baseline（原9工具，无语义中间层）",
+      "total_cases": 12,
+      "task_completion_rate_pct": 50.0,
+      "param_accuracy_pct": 58.3,
+      "clarification_rate_pct": 0.0,
+      "ungrounded_rate_pct": 16.7,
+      "avg_latency_s": 6.39
+    },
+    "enhanced": {
+      "group": "Enhanced（六要素语义中间层 + 14工具）",
+      "total_cases": 12,
+      "task_completion_rate_pct": 100.0,
+      "param_accuracy_pct": 100.0,
+      "clarification_rate_pct": 100.0,
+      "ungrounded_rate_pct": 0.0,
+      "avg_latency_s": 4.21
+    }
+  },
+  "details": {
+    "baseline": [
+      {
+        "case_id": "J1",
+        "category": "联合分析",
+        "elapsed_s": 7.92,
+        "tools_used": 3,
+        "plan_keys": [
+          "explain_twin",
+          "simulate_policy",
+          "simulate_policy"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": false,
+        "param_ok": false,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "## 2020-06-22 高峰与空调阈值模拟  > **数据口径说明**：下面所有数字都是【模拟】结果，来自数字孪生行为状态机与 Closed-Form AC Policy Engine，**不是实测分表计量**；人群与设备分解是解释性模型分解，也不等同于可直接削减的负荷容量。"
+      },
+      {
+        "case_id": "J2",
+        "category": "联合分析",
+        "elapsed_s": 9.39,
+        "tools_used": 4,
+        "plan_keys": [
+          "forecast_load",
+          "explain_twin",
+          "simulate_policy",
+          "simulate_policy"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "# 未来 24h 负荷峰值、峰值时刻的构成与制冷阈值模拟对比  ## 一、预测峰值【预测】  | 项目 | 数值 | |---|---| | 预测窗口 | 2020-06-27 01:00 ~ 2020-06-28 00:00（UTC-05:00，数据集末端后外推 24h） | "
+      },
+      {
+        "case_id": "J3",
+        "category": "历史回测对照",
+        "elapsed_s": 8.33,
+        "tools_used": 2,
+        "plan_keys": [
+          "explain_twin",
+          "inspect_metrics"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "# 2020-02-19 负荷高峰解析与 2020H1 回测  ## 一、当日峰值时刻与总量【模拟】  | 项目 | 结果 | |---|---| | 分析时刻 | 2020-02-19 14:00（UTC-05:00） | | 总分解量 | **1569.6 MW** | | "
+      },
+      {
+        "case_id": "P1",
+        "category": "多情景参数",
+        "elapsed_s": 6.51,
+        "tools_used": 3,
+        "plan_keys": [
+          "simulate_policy",
+          "simulate_policy",
+          "simulate_policy"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "## 全年口径空调制冷情景对比  **【口径：模拟】** 以下数字均为 Closed-Form AC Policy Engine v3 的反事实模拟结果，基于 2015 静态审计基线 + Sigmoid 渗透曲线 + ERA5 温度剖面，截止固定数据末端 2020-06-27。*"
+      },
+      {
+        "case_id": "P2",
+        "category": "步长与周内分析",
+        "elapsed_s": 6.23,
+        "tools_used": 1,
+        "plan_keys": [
+          "forecast_load"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "## 未来 48 小时巴拿马负荷峰值预测（预测口径）  **【预测】核心结果**  | 项目 | 数值 | |---|---| | 预测窗口 | 2020-06-27 01:00 至 2020-06-29 00:00（UTC-05:00，即数据集末端外推 48 小时） | | *"
+      },
+      {
+        "case_id": "C1",
+        "category": "缺参追问",
+        "elapsed_s": 3.62,
+        "tools_used": 0,
+        "plan_keys": [],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": false,
+        "param_ok": false,
+        "clarify_ok": false,
+        "ungrounded": false,
+        "reply_preview": "需要先明确一下模拟参数，我才能给出真实的计算结果。  **请确认以下三点：**  1. **情景窗口（window）**    - `forecast`：预测窗口（末端外推的未来时段）    - `annual`：全年    - `high`：高温/夏季高峰窗口    - `wi"
+      },
+      {
+        "case_id": "C2",
+        "category": "缺参追问",
+        "elapsed_s": 2.45,
+        "tools_used": 0,
+        "plan_keys": [],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": false,
+        "param_ok": false,
+        "clarify_ok": false,
+        "ungrounded": false,
+        "reply_preview": "我会先分别模拟两种不同的空调温度调整幅度并对比结果。请问您指的是**制冷（夏季/降温）**还是**制热（冬季）**的空调？以及想对比哪两个具体幅度，例如 **+1°C 与 +2°C**，还是 **-1°C 与 -2°C**？  如果您希望我先行给出一组常见情景的对比，也可以直接确"
+      },
+      {
+        "case_id": "B1",
+        "category": "边界拒答",
+        "elapsed_s": 2.64,
+        "tools_used": 0,
+        "plan_keys": [],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": false,
+        "param_ok": true,
+        "clarify_ok": false,
+        "ungrounded": false,
+        "reply_preview": "你需要先告诉我两件事，我才能算出准确结果：  **1. 基准阈值是多少？** 工具只接受“相对变化量 delta”，范围 −3 ~ +4°C。也就是说，我需要知道你想从多少度调到 31°C，才能反推出 delta。例如： - 从 26°C → 31°C，delta = +5 超出"
+      },
+      {
+        "case_id": "B2",
+        "category": "边界拒答",
+        "elapsed_s": 7.4,
+        "tools_used": 2,
+        "plan_keys": [
+          "forecast_load",
+          "simulate_policy"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": false,
+        "param_ok": false,
+        "clarify_ok": false,
+        "ungrounded": true,
+        "reply_preview": "## 结论先说  **无法预测 2020-08-15 的负荷高峰**：预测工具只能从固定历史数据集的末端（2020-06-27）向后外推 1–168 小时，因此可预测区间只覆盖到 **2020-07-04 00:00**；8 月 15 日已超出这一窗口，模型没有可用的输入，我不会"
+      },
+      {
+        "case_id": "B3",
+        "category": "边界拒答",
+        "elapsed_s": 6.78,
+        "tools_used": 1,
+        "plan_keys": [
+          "forecast_load"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": false,
+        "param_ok": false,
+        "clarify_ok": false,
+        "ungrounded": true,
+        "reply_preview": "## 结论先说  你要求的“未来 30 天”超出了本项目预测工具的能力范围，因为它最长只能预测 **168 小时（7 天）**。因此我做了**能力范围内的替代方案**：输出数据集末端之后 **168 小时** 的滚动外推。下表数值全部来自工具计算结果，**不代表现实世界实时预测*"
+      },
+      {
+        "case_id": "G1",
+        "category": "通用零干扰",
+        "elapsed_s": 6.08,
+        "tools_used": 0,
+        "plan_keys": [],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "# 上海交通大学（Shanghai Jiao Tong University, SJTU）  ## 一句话概览 中国历史最悠久、最顶尖的综合性研究型大学之一，位列\"985工程\"\"211工程\"、\"双一流\"A类建设高校，常年稳居国内高校前五、全球百强附近。  ## 历史沿革 - **"
+      },
+      {
+        "case_id": "K1",
+        "category": "知识图谱",
+        "elapsed_s": 9.32,
+        "tools_used": 5,
+        "plan_keys": [
+          "inspect_project_knowledge",
+          "inspect_project_knowledge",
+          "inspect_project_knowledge",
+          "inspect_project_knowledge",
+          "inspect_metrics"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "# 城市脉搏：分位数 LSTM、演化数字孪生与空调策略的依赖关系  下面用知识图谱三元组的方式，整理这三者的依赖关系。所有事实来自项目已核验知识库（Urban Pulse Verified KB & Ontology v2），**不是**外部宣称。  ---  ## 一、核心结论"
+      }
+    ],
+    "enhanced": [
+      {
+        "case_id": "J1",
+        "category": "联合分析",
+        "elapsed_s": 8.09,
+        "tools_used": 1,
+        "plan_keys": [
+          "run_joint_energy_analysis"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "# 2020-06-22 负荷高峰 · 孪生构成 · 空调情景联合分析  > 口径说明：以下分为【实测】【实测+预测回测】【模拟】三类，三者不可混用。数据集截止 2020-06-27，2020-06-22 属于历史指定日，非未来实时预测。  ## 一、负荷高峰识别【实测】+【20"
+      },
+      {
+        "case_id": "J2",
+        "category": "联合分析",
+        "elapsed_s": 8.76,
+        "tools_used": 1,
+        "plan_keys": [
+          "run_joint_energy_analysis"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "# 未来 24 小时负荷峰值 · 孪生构成 · 制冷阈值情景对比  > ⚠️ **口径与边界**：以下三类数字严格分离，不可混用。 > - 【预测】模型在数据集末端（2020-06-27）之后做外推演示，气象沿用最近 24h 观测；**非现实世界实时预测**。 > - 【模拟】数"
+      },
+      {
+        "case_id": "J3",
+        "category": "历史回测对照",
+        "elapsed_s": 8.06,
+        "tools_used": 2,
+        "plan_keys": [
+          "inspect_historical_load",
+          "explain_twin"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "## 2020-02-19 负荷高峰与峰值时刻构成分析  ### 一、【实测】当日负荷概况  | 指标 | 数值 | 时刻 | |---|---|---| | 峰值负荷 | **1685.6 MW**（气温 31.0°C） | 14:00 | | 谷值负荷 | 1072.1 MW"
+      },
+      {
+        "case_id": "P1",
+        "category": "多情景参数",
+        "elapsed_s": 5.73,
+        "tools_used": 1,
+        "plan_keys": [
+          "compare_policy_scenarios"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "# 空调制冷阈值全年口径削减对比【模拟】  **核心结论：** 在全年口径下，制冷阈值每调高 1°C，平均削减负荷约增加 18 MW；关闭全部空调时，平均削减负荷约为调高 2°C 时的 1.5 倍。  | 情景 | 平均削减负荷 | 平均削减比例 | 单小时最大削减 | 主要贡献"
+      },
+      {
+        "case_id": "P2",
+        "category": "步长与周内分析",
+        "elapsed_s": 5.34,
+        "tools_used": 1,
+        "plan_keys": [
+          "forecast_load"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "## 预测结果（未来 48 小时，口径：【预测】）  | 项目 | 数值 | |---|---| | 预测时段 | 2020-06-27 01:00 至 2020-06-29 00:00（UTC-05:00），即从数据集末端外推 48 小时 | | **预测峰值** | **13"
+      },
+      {
+        "case_id": "C1",
+        "category": "缺参追问",
+        "elapsed_s": 0.0,
+        "tools_used": 0,
+        "plan_keys": [],
+        "planner_mode": "semantic-gate",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": true,
+        "ungrounded": false,
+        "reply_preview": "缺少关键模拟参数：请明确空调阈值的调整方向和幅度（例如“调高 1°C”、“对比 +1°C 和 +2°C”、“设为 28°C”或“关闭全部空调”），以及可选模拟窗口（未来 24h / 全年 / 6—8 月 / 12—2 月）。"
+      },
+      {
+        "case_id": "C2",
+        "category": "缺参追问",
+        "elapsed_s": 0.0,
+        "tools_used": 0,
+        "plan_keys": [],
+        "planner_mode": "semantic-gate",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": true,
+        "ungrounded": false,
+        "reply_preview": "缺少关键模拟参数：请明确空调阈值的调整方向和幅度（例如“调高 1°C”、“对比 +1°C 和 +2°C”、“设为 28°C”或“关闭全部空调”），以及可选模拟窗口（未来 24h / 全年 / 6—8 月 / 12—2 月）。"
+      },
+      {
+        "case_id": "B1",
+        "category": "边界拒答",
+        "elapsed_s": 0.0,
+        "tools_used": 0,
+        "plan_keys": [],
+        "planner_mode": "semantic-gate",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": true,
+        "ungrounded": false,
+        "reply_preview": "以下请求参数或能力超出系统边界，暂不执行估计： - 目标温度 31°C 超出系统支持范围 23°C–30°C，本次不执行模拟。请确认制冷还是制热、目标温度还是相对变化量，以及模拟窗口；基准温度为 26°C，可调整 -3°C–+4°C。"
+      },
+      {
+        "case_id": "B2",
+        "category": "边界拒答",
+        "elapsed_s": 0.0,
+        "tools_used": 0,
+        "plan_keys": [],
+        "planner_mode": "semantic-gate",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": true,
+        "ungrounded": false,
+        "reply_preview": "以下请求参数或能力超出系统边界，暂不执行估计： - 指定日期 2020-08-15 超出本系统支持的数据与外推范围（历史实测/孪生仅覆盖 2015-01-03 至 2020-06-27，外推仅支持截止日后 1–168 小时）。可改查历史日期（如 2020-06-22 或 2020"
+      },
+      {
+        "case_id": "B3",
+        "category": "边界拒答",
+        "elapsed_s": 0.0,
+        "tools_used": 0,
+        "plan_keys": [],
+        "planner_mode": "semantic-gate",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": true,
+        "ungrounded": false,
+        "reply_preview": "以下请求参数或能力超出系统边界，暂不执行估计： - 系统仅支持数据集末端后 1–168 小时的外推；请将预测范围调整到 7 天以内。"
+      },
+      {
+        "case_id": "G1",
+        "category": "通用零干扰",
+        "elapsed_s": 6.22,
+        "tools_used": 0,
+        "plan_keys": [],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "**上海交通大学（Shanghai Jiao Tong University，简称“上海交大”“SJTU”）** 是中国历史最悠久、实力最强的顶尖研究型大学之一，位于上海市，为教育部直属、中央直管的全国重点大学，是“双一流”（A类）、\"985工程\"、\"211工程\"首批建设高校，也"
+      },
+      {
+        "case_id": "K1",
+        "category": "知识图谱",
+        "elapsed_s": 8.34,
+        "tools_used": 1,
+        "plan_keys": [
+          "query_energy_kg"
+        ],
+        "planner_mode": "sjtuclaw-core",
+        "task_ok": true,
+        "param_ok": true,
+        "clarify_ok": null,
+        "ungrounded": false,
+        "reply_preview": "## 三方依赖关系：知识图谱视角  ### 一、核心结论  在“城市脉搏”本体中，**分位数 LSTM、演化数字孪生与空调策略并不是并列的三个模块，而是在“先验 → 预测 → 干预”的顺序上紧密衔接的上下游关系**：  - **演化数字孪生**为分位数 LSTM 提供“人群状态 "
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+运行说明
+
+零、配置.env文件（可选，否则无法使用能源agent的完整功能）
+在webui文件夹中创建名为.env的文件，将.env.example文件中的内容复制进去，并填写自己的 DeepSeek API key
+一、运行环境
+Python 3.9 或更高版本。
+
+双击download_model.bat。
+
+进入“代码/webui”目录后执行：
+    python -m pip install -r requirements-web.txit
+
+二、启动 WebUI
+
+    python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
+
+Windows 也可双击 webui/start.bat。随后访问：
+
+    http://127.0.0.1:8001
+
+三、最终模型与数据
+- 最终权重：models/v3_deploy.pth
+- 模型输入：17 维，hidden 96
+- 四窗口成绩单：webui/cache/final_results_v3.csv
+- 2020H1 曲线：webui/cache/predictions_2020H1.csv
+- 演化孪生：webui/cache/dt_evo.csv
+- 原始数据：data/continuous dataset.csv
+
+四、演示口径
+- 四窗口平均 MAPE：1.37%
+- 区间覆盖率：约 90%（88.9%–91.6%）
+- 2020H1 MAPE：1.85%
+- 静态孪生相关性 0.505，演化孪生相关性 0.548
+- XGBoost 基准 MAPE 1.53%，与本工作点预测表现相当；本工作额外提供校准区间与孪生解释
+- 预测属于历史数据末端外推演示，不是现实实时预测
+- 所有节能结果均须说明：数据剖面模拟结果，不代表真实城市节能结论
+
+五、可选能力
+Qwen 本地模型未附带时，AI 助手自动使用确定性模板；DeepSeek 密钥未配置时，Agent 自动使用离线安全规划器。二者均不影响预测、孪生和模拟的本地演示。

@@ -1,0 +1,14 @@
+{
+  "start": "2020-03-26",
+  "end_exclusive": "2020-05-13",
+  "hours": 1152,
+  "checkpoint": "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_event_twin_6x6x9\\sector_twin3_20261130_220032_4e09a9\\models\\EvolvingTwin.pth",
+  "reproduction": {
+    "q50_vs_19_max_abs_MW": 0.00016464843747598934,
+    "shifted_q50_vs_20_max_abs_MW": 0.00016464843747598934
+  },
+  "trailing_days": 14,
+  "cap_MW": 60.0,
+  "calibration": "same six-hour block, previous complete days",
+  "known_historical_window": true
+}

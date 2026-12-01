@@ -1,0 +1,10 @@
+# 城市脉搏 WebUI 最终提交版必需依赖
+fastapi>=0.110,<1
+uvicorn>=0.29,<1
+numpy>=1.24,<3
+pandas>=2.0,<4
+torch>=2.0,<3
+
+# 可选：仅在另行放入 Qwen2.5-0.5B-Instruct 模型目录时安装
+# transformers>=4.45
+# accelerate>=0.34

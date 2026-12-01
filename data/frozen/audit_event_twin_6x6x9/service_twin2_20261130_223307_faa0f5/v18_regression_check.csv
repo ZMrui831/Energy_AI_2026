@@ -1,0 +1,6 @@
+﻿check,v18,revised,tolerance,passed
+near_peak_mae_mw,29.48073192683766,28.98554030224302,0.45,True
+mape_pct,2.459297899507693,2.4460398738795823,0.04,True
+evening_under_mw,27.83822809041342,28.973143124389658,0.95,False
+20h_minus_14h_absolute_gap_error,295.2033110088998,231.5911949626401,0.0,True
+peak_hour_distance_from_actual,10.0,10.0,0.0,True

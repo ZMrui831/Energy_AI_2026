@@ -1,0 +1,18 @@
+{
+  "source_sha256": {
+    "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_event_twin_6x6x9\\service_twin2_20261130_223307_faa0f5\\hourly_predictions.csv": "b3da7b863eec1e276de1b8db2ee0268c1cb4d9e8b38dba7b51c97035b5eb6864",
+    "D:\\Desktop\\科研与竞赛\\Ai+能源大赛资料汇总\\audit_event_twin_6x6x9\\peak20_20261201_080833_54c722\\hourly_predictions.csv": "e694076a5a05a4c64b164783ed5ac36ccce780e88a4cb44cf9c844c31d80f012"
+  },
+  "threshold_MW": 1183.26213,
+  "buffer_MW": 40.48606999999993,
+  "calibration_extra_TP": 3,
+  "calibration_direct_extra_FP": 10,
+  "frozen_fixed_reserve_MW": 22.9459057142857,
+  "hourly_cap_MW": 60.0,
+  "trailing_days": 14,
+  "alpha": 0.1,
+  "threshold_start": "2020-03-26 00:00:00",
+  "decision_calibration_start": "2020-04-02 00:00:00",
+  "evaluation_start": "2020-04-09 00:00:00",
+  "evaluation_end_exclusive": "2020-05-13 00:00:00"
+}

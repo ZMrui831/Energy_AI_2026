@@ -1,0 +1,3 @@
+tag,window,set,n_feat,epochs,mae,rmse,mape,r2,coverage,half_width,train_samples,test_samples,secs
+conv_20,2020H1,conv_20,15,20,31.147,41.679,2.763,0.944,72.45,0.02527,39204,4273,229.0
+conv_30,2020H1,conv_30,15,30,28.476,35.623,2.495,0.9591,72.62,0.02359,39204,4273,339.7
