@@ -35,12 +35,12 @@ createApp({
   setup() {
     const tab = ref('overview');
     const pages = [
-      { id: 'overview', code: '01', name: '系统总览', sub: '指标与双端架构', en: 'OVERVIEW', title: '城市脉搏决策总览', guide: '以巴拿马全国负荷为对象，连接概率预测、孪生解释和需求响应模拟。' },
-      { id: 'forecast', code: '02', name: '负荷预测', sub: '分位数区间与外推', en: 'LOAD FORECAST', title: '分位数负荷预测', guide: '回放 2020H1 实测负荷、GBDT 残差纠偏中位数与校准后区间。' },
-      { id: 'dt', code: '03', name: '数字孪生', sub: '人群与设备溯源', en: 'DIGITAL TWIN', title: '演化人群与设备数字孪生', guide: '人群比例随年份演化，6 类人群与 9 类设备状态机解释负荷来源。' },
-      { id: 'sim', code: '04', name: '干预模拟', sub: '空调阈值沙盘', en: 'POLICY LAB', title: '需求响应策略沙盘', guide: '拖动空调阈值，实时比较干预前后曲线，并量化削峰节能效果。' },
-      { id: 'replay', code: '05', name: '变化期回放', sub: '峰值校正与逐时备用', en: 'LOAD CHANGE REPLAY', title: '负荷变化期历史回放', guide: '2020-03-26 至 2020-05-12（48 天 / 1,152h）独立历史回放：对照 A/19号/B 峰值精度与 B/C 等预算逐时备用。' },
-      { id: 'chat', code: '06', name: 'AI 助手', sub: '本地问答与智能体', en: 'ENERGY AGENT', title: '可溯源能源智能体', guide: '自然语言负责提问，真实 API 负责计算，语言模型只组织经过验证的答案。' },
+      { id: 'overview', code: '01', name: '系统总览', sub: '指标与双端架构', en: 'OVERVIEW', title: '城市脉搏决策总览', guide: '巴拿马全国负荷概率预测、孪生解释与需求响应模拟。' },
+      { id: 'forecast', code: '02', name: '负荷预测', sub: '分位数区间与外推', en: 'LOAD FORECAST', title: '分位数负荷预测', guide: '2020H1 实测负荷、纠偏中位数与校准预测区间。' },
+      { id: 'dt', code: '03', name: '数字孪生', sub: '人群与设备溯源', en: 'DIGITAL TWIN', title: '演化人群与设备数字孪生', guide: '6 类人群 × 9 类设备行为状态机负荷溯源。' },
+      { id: 'sim', code: '04', name: '干预模拟', sub: '空调阈值沙盘', en: 'POLICY LAB', title: '需求响应策略沙盘', guide: '调节空调制冷阈值，实时对比干预前后负荷与削峰效果。' },
+      { id: 'replay', code: '05', name: '变化期回放', sub: '数字孪生校准与区间备用', en: 'LOAD CHANGE REPLAY', title: '负荷变化期历史回放', guide: '2020-03-26 至 2020-05-12（48 天）点预测校准与等预算区间备用回放。' },
+      { id: 'chat', code: '06', name: 'AI 助手', sub: '本地问答与智能体', en: 'ENERGY AGENT', title: '可溯源能源智能体', guide: '自然语言提问，本地引擎与受控工具核验输出。' },
     ];
     const currentPage = computed(() => pages.find((p) => p.id === tab.value) || pages[0]);
     const systemClock = ref('');
@@ -133,9 +133,116 @@ createApp({
     const replayDate = ref('2020-04-16');
     const replayData = ref(null);
     const replayLoading = ref(false);
-    const replayShowUpper = ref(true);
+    const replayShowUpper = ref(false);
     const replayShowBand = ref(false);
     const replayShowRawQ90 = ref(false);
+    const replayKpis = computed(() => {
+      if (!replayData.value || !replayData.value.summary) return [];
+      const sum = replayData.value.summary;
+      if (replayView.value === 'peak') {
+        const pm = sum.point_metrics || {};
+        const base = pm.no_twin_mw;
+        const cal = pm.peak20_mw;
+        if (!base || !cal) return [];
+        const pctDrop = (a, b) => (((1 - b / a) * 100)).toFixed(1);
+        return [
+          {
+            key: 'mape_improve',
+            accent: true,
+            label: '总体误差 MAPE 改进',
+            value: `-${pctDrop(base.mape_pct, cal.mape_pct)}`,
+            unit: '%',
+            desc: `数字孪生校准 ${cal.mape_pct.toFixed(2)}% vs 无孪生 ${base.mape_pct.toFixed(2)}%`,
+          },
+          {
+            key: 'peak_size_improve',
+            accent: true,
+            label: '日峰值大小 MAE 改进',
+            value: `-${pctDrop(base.peak_size_mae_mw, cal.peak_size_mae_mw)}`,
+            unit: '%',
+            desc: `${cal.peak_size_mae_mw.toFixed(2)} vs ${base.peak_size_mae_mw.toFixed(2)} MW · 减少 ${(base.peak_size_mae_mw - cal.peak_size_mae_mw).toFixed(2)} MW`,
+          },
+          {
+            key: 'peak_hour_improve',
+            accent: true,
+            label: '实测峰时 MAE 改进',
+            value: `-${pctDrop(base.true_peak_hour_mae_mw, cal.true_peak_hour_mae_mw)}`,
+            unit: '%',
+            desc: `${cal.true_peak_hour_mae_mw.toFixed(2)} vs ${base.true_peak_hour_mae_mw.toFixed(2)} MW · 减少 ${(base.true_peak_hour_mae_mw - cal.true_peak_hour_mae_mw).toFixed(2)} MW`,
+          },
+          {
+            key: 'peak_time_improve',
+            accent: true,
+            label: '峰时定位偏差改进',
+            value: `-${pctDrop(base.peak_time_error_h, cal.peak_time_error_h)}`,
+            unit: '%',
+            desc: `${cal.peak_time_error_h.toFixed(2)} vs ${base.peak_time_error_h.toFixed(2)} h · 近峰 MAE 降 ${pctDrop(base.near_peak_mae_mw, cal.near_peak_mae_mw)}%`,
+          },
+        ];
+      }
+      const ic = sum.interval_coverage || {};
+      const rr = sum.reserve_replay || {};
+      const st = rr.strategies || {};
+      const stA = st.A;
+      const stB = st.B;
+      const stC = st.C;
+      if (!ic.calibrated_one_sided || !ic.lstm_raw_one_sided || !stA || !stB || !stC) return [];
+      const pctDrop = (a, b) => (((1 - b / a) * 100)).toFixed(1);
+      return [
+        {
+          key: 'cov_improve',
+          accent: true,
+          label: '单侧覆盖率提升',
+          value: `+${(ic.calibrated_one_sided.pct - ic.lstm_raw_one_sided.pct).toFixed(2)}`,
+          unit: '百分点',
+          desc: `校准覆盖 ${ic.calibrated_one_sided.pct.toFixed(2)}% vs 原生 q90 ${ic.lstm_raw_one_sided.pct.toFixed(2)}% · 双侧 ${ic.calibrated_central.pct.toFixed(2)}%`,
+        },
+        {
+          key: 'gap_mwh_improve',
+          accent: true,
+          label: '等预算模拟缺口降幅',
+          value: `-${Number(rr.b_to_c_gap_reduction_pct).toFixed(1)}`,
+          unit: '%',
+          desc: `${stC.gap_mwh.toFixed(1)} vs ${stB.gap_mwh.toFixed(1)} MWh · 较无孪生降 ${pctDrop(stA.gap_mwh, stC.gap_mwh)}%`,
+        },
+        {
+          key: 'gap_hours_improve',
+          accent: true,
+          label: '缺口小时数降幅',
+          value: `-${pctDrop(stB.gap_hours, stC.gap_hours)}`,
+          unit: '%',
+          desc: `${stC.gap_hours}h vs ${stB.gap_hours}h · 等预算多覆盖 ${rr.b_to_c_extra_covered_hours}h`,
+        },
+        {
+          key: 'max_gap_improve',
+          accent: true,
+          label: '最大小时缺口降幅',
+          value: `-${pctDrop(stB.max_gap_mw, stC.max_gap_mw)}`,
+          unit: '%',
+          desc: `${stC.max_gap_mw.toFixed(2)} vs ${stB.max_gap_mw.toFixed(2)} MW · 较无孪生降 ${pctDrop(stA.max_gap_mw, stC.max_gap_mw)}%`,
+        },
+      ];
+    });
+    const replayReserveRows = computed(() => {
+      const st = replayData.value && replayData.value.summary &&
+        replayData.value.summary.reserve_replay && replayData.value.summary.reserve_replay.strategies;
+      if (!st) return [];
+      const meta = [
+        { key: 'A', label: '无孪生＋均匀备用', highlight: false },
+        { key: 'B', label: '孪生校准＋均匀备用', highlight: false },
+        { key: 'C', label: '孪生校准＋区间备用', highlight: true },
+      ];
+      return meta
+        .filter((m) => st[m.key])
+        .map((m) => ({
+          label: m.label,
+          highlight: m.highlight,
+          supply_coverage_pct: st[m.key].supply_coverage_pct,
+          gap_hours: st[m.key].gap_hours,
+          gap_mwh: st[m.key].gap_mwh,
+          max_gap_mw: st[m.key].max_gap_mw,
+        }));
+    });
 
     // ---- 聊天 ----
     const chatMsgs = ref([]);
@@ -329,7 +436,7 @@ createApp({
     }
     const agentSuggestQ = [
       '查 2020-06-22 负荷高峰、同一时刻的孪生构成，并比较空调调高 1°C 和 2°C 的节能效果',
-      '总结 2020 负荷变化期 48 天峰值校正与区间逐时备用的回放效果，说明与 V5 口径的区别',
+      '总结 2020 负荷变化期 48 天峰值校正与区间逐时备用的回放效果，说明与城市脉搏数据库口径的区别',
       '展示城市脉搏能源知识图谱：分位数LSTM、演化孪生与空调策略是如何关联的？',
       '检索国家能源局近期人工智能+能源政策，并给出来源',
     ];
@@ -1260,51 +1367,217 @@ createApp({
       if (!d) return;
       loadReplay('custom', d);
     }
+    function makeReplayBand({ name, lo, hi, stackId, areaColor, lineColor, lineType, lineWidth, showLowerLine = false, z = 1 }) {
+      const delta = lo.map((v, i) => (
+        v === null || v === undefined || hi[i] === null || hi[i] === undefined
+          ? null
+          : Number(Math.max(0, hi[i] - lo[i]).toFixed(1))
+      ));
+      const replayLayers = [
+        {
+          name: `${name}__base`,
+          type: 'line',
+          stack: stackId,
+          data: lo,
+          lineStyle: { opacity: 0 },
+          symbol: 'none',
+          silent: true,
+          tooltip: { show: false },
+          emphasis: { disabled: true },
+        },
+        {
+          name,
+          type: 'line',
+          stack: stackId,
+          data: delta,
+          color: lineColor,
+          lineStyle: { opacity: 0 },
+          symbol: 'none',
+          areaStyle: { color: areaColor },
+          z,
+          silent: true,
+          tooltip: { show: false },
+          emphasis: { disabled: true },
+        },
+      ];
+      if (showLowerLine) {
+        replayLayers.push({
+          name,
+          type: 'line',
+          data: lo,
+          color: lineColor,
+          symbol: 'none',
+          z: z + 1,
+          lineStyle: { width: 1, type: 'dotted', opacity: 0.6 },
+          silent: true,
+          tooltip: { show: false },
+          emphasis: { disabled: true },
+        });
+      }
+      replayLayers.push({
+        name,
+        type: 'line',
+        data: hi,
+        color: lineColor,
+        symbol: 'none',
+        z: z + 2,
+        lineStyle: { width: lineWidth || 1.5, type: lineType || [4, 3] },
+        tooltip: { valueFormatter: formatMw },
+      });
+      return replayLayers;
+    }
+
     function drawReplayMain() {
       const r = replayData.value;
       const g = getChart('replayMainChart');
       if (!r || !g) return;
       const rows = r.hourly || [];
       const ts = rows.map((item) => item.datetime.slice(5, 16));
+      const actualArr = rows.map((x) => x.actual_mw);
+      const noTwinArr = rows.map((x) => x.no_twin_mw);
+      const calArr = rows.map((x) => x.peak20_mw);
+      const upperArr = rows.map((x) => x.calibrated_upper_mw);
+      const centralLoArr = rows.map((x) => x.central_lower_mw);
+      const centralHiArr = rows.map((x) => x.central_upper_mw);
+      const rawQ10Arr = rows.map((x) => x.q10_raw_mw);
+      const rawQ90Arr = rows.map((x) => x.q90_raw_mw);
+      const aSupplyArr = rows.map((x) => x.A_supply_mw);
+      const bSupplyArr = rows.map((x) => x.B_supply_mw);
+      const cSupplyArr = rows.map((x) => x.C_supply_mw);
+
       let series = [];
       let legendData = [];
+      const visibleArrays = [actualArr];
+
       if (replayView.value === 'peak') {
-        legendData = ['实测负荷', 'A 无孪生', '19号孪生参考', 'B 20号峰值校正'];
-        series = [
-          { name: '实测负荷', type: 'line', symbol: 'none', z: 5, data: rows.map((x) => x.actual_mw), color: '#231d1e', lineStyle: { width: 2.2 }, tooltip: { valueFormatter: formatMw } },
-          { name: 'A 无孪生', type: 'line', symbol: 'none', z: 2, data: rows.map((x) => x.no_twin_mw), color: '#9b8e8c', lineStyle: { width: 1.5, type: 'dashed' }, tooltip: { valueFormatter: formatMw } },
-          { name: '19号孪生参考', type: 'line', symbol: 'none', z: 3, data: rows.map((x) => x.service_twin_mw), color: '#8a6b52', lineStyle: { width: 1.6, type: 'dotted' }, tooltip: { valueFormatter: formatMw } },
-          { name: 'B 20号峰值校正', type: 'line', symbol: 'none', z: 4, data: rows.map((x) => x.peak20_mw), color: C.red, lineStyle: { width: 2.1 }, tooltip: { valueFormatter: formatMw } },
-        ];
+        legendData = ['实测负荷', '无孪生预测', '数字孪生校准'];
+        visibleArrays.push(noTwinArr, calArr);
+        if (replayShowBand.value) {
+          legendData.push('校准双侧区间');
+          visibleArrays.push(centralLoArr, centralHiArr);
+          series.push(...makeReplayBand({
+            name: '校准双侧区间',
+            lo: centralLoArr,
+            hi: centralHiArr,
+            stackId: 'rp_band',
+            areaColor: 'rgba(192,0,0,0.12)',
+            lineColor: '#b81414',
+            lineType: 'dashed',
+            lineWidth: 1.3,
+            showLowerLine: true,
+            z: 1,
+          }));
+        }
         if (replayShowUpper.value) {
           legendData.push('校准单侧上界 U');
-          series.push({ name: '校准单侧上界 U', type: 'line', symbol: 'none', z: 4, data: rows.map((x) => x.calibrated_upper_mw), color: '#b81414', lineStyle: { width: 1.4, type: [4, 3] }, tooltip: { valueFormatter: formatMw } });
-        }
-        if (replayShowBand.value) {
-          const lo = rows.map((x) => x.central_lower_mw);
-          const hi = rows.map((x) => x.central_upper_mw);
-          legendData.push('校准双侧区间');
-          series.push(...bandSeries('校准双侧区间', lo, hi));
+          visibleArrays.push(upperArr);
+          series.push(...makeReplayBand({
+            name: '校准单侧上界 U',
+            lo: calArr,
+            hi: upperArr,
+            stackId: 'rp_upper',
+            areaColor: 'rgba(192,0,0,0.14)',
+            lineColor: C.red,
+            lineType: [4, 3],
+            lineWidth: 1.5,
+            z: 2,
+          }));
         }
         if (replayShowRawQ90.value) {
           legendData.push('原生 q90');
-          series.push({ name: '原生 q90', type: 'line', symbol: 'none', z: 2, data: rows.map((x) => x.q90_raw_mw), color: '#6e756a', lineStyle: { width: 1.2, type: 'dashed' }, tooltip: { valueFormatter: formatMw } });
+          visibleArrays.push(rawQ10Arr, rawQ90Arr);
+          series.push(...makeReplayBand({
+            name: '原生 q90',
+            lo: rawQ10Arr,
+            hi: rawQ90Arr,
+            stackId: 'rp_rawq90',
+            areaColor: 'rgba(110,117,106,0.15)',
+            lineColor: '#6e756a',
+            lineType: 'dashed',
+            lineWidth: 1.3,
+            showLowerLine: true,
+            z: 1,
+          }));
         }
+        series.push(
+          { name: '无孪生预测', type: 'line', symbol: 'none', z: 3, data: noTwinArr, color: '#8f8583', lineStyle: { width: 1.6, type: 'dashed' }, tooltip: { valueFormatter: formatMw } },
+          { name: '数字孪生校准', type: 'line', symbol: 'none', z: 5, data: calArr, color: C.red, lineStyle: { width: 2.3 }, tooltip: { valueFormatter: formatMw } },
+          { name: '实测负荷', type: 'line', symbol: 'none', z: 6, data: actualArr, color: '#231d1e', lineStyle: { width: 2.1 }, tooltip: { valueFormatter: formatMw } },
+        );
       } else {
-        legendData = ['实测负荷', 'A 供给线', 'B 供给线', 'C 供给线'];
+        legendData = ['实测负荷', '数字孪生校准覆盖区间', '孪生校准＋均匀备用', '无孪生＋均匀备用'];
+        visibleArrays.push(calArr, cSupplyArr, bSupplyArr, aSupplyArr);
         series = [
-          { name: '实测负荷', type: 'line', symbol: 'none', z: 5, data: rows.map((x) => x.actual_mw), color: '#231d1e', lineStyle: { width: 2.2 }, tooltip: { valueFormatter: formatMw } },
-          { name: 'A 供给线', type: 'line', symbol: 'none', z: 2, data: rows.map((x) => x.A_supply_mw), color: '#9b8e8c', lineStyle: { width: 1.5, type: 'dashed' }, tooltip: { valueFormatter: formatMw } },
-          { name: 'B 供给线', type: 'line', symbol: 'none', z: 3, data: rows.map((x) => x.B_supply_mw), color: '#8a6b52', lineStyle: { width: 1.7, type: 'dotted' }, tooltip: { valueFormatter: formatMw } },
-          { name: 'C 供给线', type: 'line', symbol: 'none', z: 4, data: rows.map((x) => x.C_supply_mw), color: C.red, lineStyle: { width: 2.1 }, tooltip: { valueFormatter: formatMw } },
+          ...makeReplayBand({
+            name: '数字孪生校准覆盖区间',
+            lo: calArr,
+            hi: cSupplyArr,
+            stackId: 'rp_reserve_cov',
+            areaColor: 'rgba(192,0,0,0.16)',
+            lineColor: C.red,
+            lineType: 'solid',
+            lineWidth: 2.3,
+            showLowerLine: true,
+            z: 2,
+          }),
+          { name: '无孪生＋均匀备用', type: 'line', symbol: 'none', z: 3, data: aSupplyArr, color: '#9b8e8c', lineStyle: { width: 1.4, type: 'dashed' }, tooltip: { valueFormatter: formatMw } },
+          { name: '孪生校准＋均匀备用', type: 'line', symbol: 'none', z: 4, data: bSupplyArr, color: '#8a6b52', lineStyle: { width: 1.7, type: 'dotted' }, tooltip: { valueFormatter: formatMw } },
+          { name: '实测负荷', type: 'line', symbol: 'none', z: 6, data: actualArr, color: '#231d1e', lineStyle: { width: 2.1 }, tooltip: { valueFormatter: formatMw } },
         ];
       }
+
+      const allVals = visibleArrays
+        .flat()
+        .filter((v) => typeof v === 'number' && Number.isFinite(v));
+      const yMin = allVals.length ? Math.max(0, Math.floor((Math.min(...allVals) - 25) / 25) * 25) : 0;
+      const yMax = allVals.length ? Math.ceil((Math.max(...allVals) + 35) / 25) * 25 : undefined;
+
+      const opt = baseOpt();
+      opt.tooltip = {
+        ...opt.tooltip,
+        formatter: (params) => {
+          const first = Array.isArray(params) ? params[0] : params;
+          if (!first || !Number.isInteger(first.dataIndex)) return '';
+          const row = rows[first.dataIndex];
+          if (!row) return '';
+          const dot = (c) => `<span style="display:inline-block;margin-right:6px;width:8px;height:8px;border-radius:50%;background:${c}"></span>`;
+          const lines = [`<div style="font-weight:600;margin-bottom:4px">${escapeHtml(row.datetime)}</div>`];
+          lines.push(`<div>${dot('#231d1e')}实测负荷：<b>${formatMw(row.actual_mw)}</b></div>`);
+          if (replayView.value === 'peak') {
+            lines.push(`<div>${dot(C.red)}数字孪生校准：<b>${formatMw(row.peak20_mw)}</b></div>`);
+            lines.push(`<div>${dot('#8f8583')}无孪生预测：<b>${formatMw(row.no_twin_mw)}</b></div>`);
+            if (replayShowUpper.value) {
+              lines.push(`<div>${dot(C.red)}校准单侧上界 U：<b>${formatMw(row.peak20_mw)} ~ ${formatMw(row.calibrated_upper_mw)}</b></div>`);
+            }
+            if (replayShowBand.value) {
+              lines.push(`<div>${dot('#b81414')}校准双侧区间：<b>${formatMw(row.central_lower_mw)} ~ ${formatMw(row.central_upper_mw)}</b></div>`);
+            }
+            if (replayShowRawQ90.value) {
+              lines.push(`<div>${dot('#6e756a')}原生 q90 (q10~q90)：<b>${formatMw(row.q10_raw_mw)} ~ ${formatMw(row.q90_raw_mw)}</b></div>`);
+            }
+          } else {
+            lines.push(`<div>${dot(C.red)}数字孪生校准覆盖区间：<b>${formatMw(row.peak20_mw)} ~ ${formatMw(row.C_supply_mw)}</b></div>`);
+            lines.push(`<div>${dot('#8a6b52')}孪生校准＋均匀备用：<b>${formatMw(row.B_supply_mw)}</b></div>`);
+            lines.push(`<div>${dot('#9b8e8c')}无孪生＋均匀备用：<b>${formatMw(row.A_supply_mw)}</b></div>`);
+          }
+          return lines.join('');
+        },
+      };
+
       g.setOption({
-        ...baseOpt(),
+        ...opt,
         legend: { top: 0, textStyle: { color: C.dim, fontSize: 11 }, data: legendData, type: 'scroll' },
         grid: { left: 58, right: 24, top: 44, bottom: 44 },
         xAxis: { type: 'category', data: ts, axisLine: { lineStyle: { color: '#cfc5c4' } }, axisLabel: { color: C.dim } },
-        yAxis: { type: 'value', name: 'MW', scale: true, nameTextStyle: { color: C.dim }, splitLine: { lineStyle: { color: '#f3eeee' } }, axisLabel: { color: C.dim } },
+        yAxis: {
+          type: 'value',
+          name: 'MW',
+          min: yMin,
+          max: yMax,
+          nameTextStyle: { color: C.dim },
+          splitLine: { lineStyle: { color: '#f3eeee' } },
+          axisLabel: { color: C.dim },
+        },
         series,
       }, true);
       syncChartSize(g);
@@ -1318,40 +1591,39 @@ createApp({
         const cats = ['日峰值大小 MAE', '实测峰时 MAE', '近峰 MAE'];
         g.setOption({
           ...baseOpt(),
-          legend: { top: 0, textStyle: { color: C.dim, fontSize: 11 }, data: ['A 无孪生', '19号服务孪生', 'B 20号峰值校正'] },
+          legend: { top: 0, textStyle: { color: C.dim, fontSize: 11 }, data: ['无孪生预测', '数字孪生校准'] },
           grid: { left: 48, right: 18, top: 40, bottom: 34 },
           xAxis: { type: 'category', data: cats, axisLine: { lineStyle: { color: '#cfc5c4' } }, axisLabel: { color: C.dim, fontSize: 11 } },
           yAxis: { type: 'value', name: 'MW', nameTextStyle: { color: C.dim }, splitLine: { lineStyle: { color: '#f3eeee' } }, axisLabel: { color: C.dim } },
           series: [
-            { name: 'A 无孪生', type: 'bar', color: '#9b8e8c', data: [pm.no_twin_mw.peak_size_mae_mw, pm.no_twin_mw.true_peak_hour_mae_mw, pm.no_twin_mw.near_peak_mae_mw].map((v) => Number(v.toFixed(2))), tooltip: { valueFormatter: formatMwPrecise } },
-            { name: '19号服务孪生', type: 'bar', color: '#8a6b52', data: [pm.service_twin_mw.peak_size_mae_mw, pm.service_twin_mw.true_peak_hour_mae_mw, pm.service_twin_mw.near_peak_mae_mw].map((v) => Number(v.toFixed(2))), tooltip: { valueFormatter: formatMwPrecise } },
-            { name: 'B 20号峰值校正', type: 'bar', color: C.red, data: [pm.peak20_mw.peak_size_mae_mw, pm.peak20_mw.true_peak_hour_mae_mw, pm.peak20_mw.near_peak_mae_mw].map((v) => Number(v.toFixed(2))), tooltip: { valueFormatter: formatMwPrecise } },
+            { name: '无孪生预测', type: 'bar', color: '#9b8e8c', barMaxWidth: 30, data: [pm.no_twin_mw.peak_size_mae_mw, pm.no_twin_mw.true_peak_hour_mae_mw, pm.no_twin_mw.near_peak_mae_mw].map((v) => Number(v.toFixed(2))), tooltip: { valueFormatter: formatMwPrecise } },
+            { name: '数字孪生校准', type: 'bar', color: C.red, barMaxWidth: 30, data: [pm.peak20_mw.peak_size_mae_mw, pm.peak20_mw.true_peak_hour_mae_mw, pm.peak20_mw.near_peak_mae_mw].map((v) => Number(v.toFixed(2))), tooltip: { valueFormatter: formatMwPrecise } },
           ],
         }, true);
       } else if (replayPreset.value === 'all') {
         const daily = r.daily || [];
         g.setOption({
           ...baseOpt(),
-          legend: { top: 0, textStyle: { color: C.dim, fontSize: 11 }, data: ['B 均匀备用缺口', 'C 区间备用缺口'] },
+          legend: { top: 0, textStyle: { color: C.dim, fontSize: 11 }, data: ['孪生校准＋均匀备用', '孪生校准＋区间备用'] },
           grid: { left: 48, right: 18, top: 40, bottom: 34 },
           xAxis: { type: 'category', data: daily.map((d) => d.date.slice(5)), axisLine: { lineStyle: { color: '#cfc5c4' } }, axisLabel: { color: C.dim, fontSize: 10 } },
           yAxis: { type: 'value', name: 'MWh', nameTextStyle: { color: C.dim }, splitLine: { lineStyle: { color: '#f3eeee' } }, axisLabel: { color: C.dim } },
           series: [
-            { name: 'B 均匀备用缺口', type: 'bar', color: '#8a6b52', data: daily.map((d) => d.B_gap_mwh), tooltip: { valueFormatter: formatMwPrecise } },
-            { name: 'C 区间备用缺口', type: 'bar', color: C.red, data: daily.map((d) => d.C_gap_mwh), tooltip: { valueFormatter: formatMwPrecise } },
+            { name: '孪生校准＋均匀备用', type: 'bar', color: '#8a6b52', data: daily.map((d) => d.B_gap_mwh), tooltip: { valueFormatter: formatMwPrecise } },
+            { name: '孪生校准＋区间备用', type: 'bar', color: C.red, data: daily.map((d) => d.C_gap_mwh), tooltip: { valueFormatter: formatMwPrecise } },
           ],
         }, true);
       } else {
         const rows = r.hourly || [];
         g.setOption({
           ...baseOpt(),
-          legend: { top: 0, textStyle: { color: C.dim, fontSize: 11 }, data: ['均匀备用 B', '区间备用 C'] },
+          legend: { top: 0, textStyle: { color: C.dim, fontSize: 11 }, data: ['均匀备用', '区间逐时备用'] },
           grid: { left: 48, right: 18, top: 40, bottom: 34 },
           xAxis: { type: 'category', data: rows.map((x) => x.datetime.slice(11, 16)), axisLine: { lineStyle: { color: '#cfc5c4' } }, axisLabel: { color: C.dim, fontSize: 10 } },
           yAxis: { type: 'value', name: 'MW', nameTextStyle: { color: C.dim }, splitLine: { lineStyle: { color: '#f3eeee' } }, axisLabel: { color: C.dim } },
           series: [
-            { name: '均匀备用 B', type: 'line', symbol: 'none', color: '#8a6b52', lineStyle: { width: 1.8, type: 'dashed' }, data: rows.map((x) => x.uniform_reserve_mw), tooltip: { valueFormatter: formatMwPrecise } },
-            { name: '区间备用 C', type: 'bar', color: 'rgba(192,0,0,0.72)', data: rows.map((x) => x.interval_reserve_mw), tooltip: { valueFormatter: formatMwPrecise } },
+            { name: '均匀备用', type: 'line', symbol: 'none', color: '#8a6b52', lineStyle: { width: 1.8, type: 'dashed' }, data: rows.map((x) => x.uniform_reserve_mw), tooltip: { valueFormatter: formatMwPrecise } },
+            { name: '区间逐时备用', type: 'bar', color: 'rgba(192,0,0,0.78)', data: rows.map((x) => x.interval_reserve_mw), tooltip: { valueFormatter: formatMwPrecise } },
           ],
         }, true);
       }
@@ -1624,7 +1896,7 @@ createApp({
       fcMode, fcDays, fcHours, fcShowRawQ, fcAutoScale, showScorecard, fcData, fcNote, fcLoading, fcError, loadForecast, toggleRawQuantiles, toggleYAxisScale, goDtFromForecast,
       dtMode, dtDate, dtQuickDates, dtData, dtSelCohort, dtMarkTime, dtLoading, dtCohortSummary, dtTopDevices, loadDt, selCohort,
       simWin, simDelta, simPresets, simData, simLoading, simPeakDesc, loadSim, onSimInput,
-      replayView, replayPreset, replayDate, replayData, replayLoading, replayShowUpper, replayShowBand, replayShowRawQ90, loadReplay, switchReplayView, selectReplayDate, drawReplayMain,
+      replayView, replayPreset, replayDate, replayData, replayLoading, replayShowUpper, replayShowBand, replayShowRawQ90, replayKpis, replayReserveRows, loadReplay, switchReplayView, selectReplayDate, drawReplayMain,
       chatMsgs, chatInput, chatBusy, chatStatus, chatBody, suggestQ, ask, clearLocalChat,
       assistantMode, agentInput, agentBusy, agentStreaming, agentModelStatus, agentRun, expandedAgentStep, toggleAgentStep, agentCompletedCount, agentBody, agentSuggestQ, renderMarkdown,
       uploadedTable, tableFileInput, expandedSemanticMsgs, agentChartDomId, provenanceBadges, toggleSemanticDetail, formatSemanticParams, triggerTableUpload, onUploadTableFile, clearUploadedTable, exportAnalysisReport,

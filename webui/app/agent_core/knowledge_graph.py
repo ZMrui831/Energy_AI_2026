@@ -145,7 +145,7 @@ _NODES: tuple[KGNode, ...] = (
     ),
     KGNode(
         id='formal_scorecard', label='四窗口正式成绩单', category='策略与评估指标',
-        summary='V5 2018H2–2020H1 演化孪生点预测 MAPE 均值 1.367%（无孪生 1.470%，XGBoost 1.53%）；独立区间复核见 2019H2 CQR 与 48 天变化期回放。',
+        summary='城市脉搏数据库 2018H2–2020H1 演化孪生点预测 MAPE 均值 1.367%（无孪生 1.470%，XGBoost 1.53%）；独立区间复核见 2019H2 CQR 与 48 天变化期回放。',
         aliases=('mape', '成绩单', '四窗口', '准确度', '指标', 'xgboost'),
     ),
     KGNode(
@@ -290,7 +290,7 @@ def query_energy_knowledge_graph(query: str, hops: int = 2) -> dict[str, object]
         lines.append(f"- ({t['source']}) —[{t['relation']}]→ ({t['target']})")
     lines.append('')
     lines.append(
-        f'核心公式指标背景: V5 四窗口演化孪生 MAPE {PROJECT_FACTS["formal_metrics"]["mape"]:.3f}%、'
+        f'核心公式指标背景: 城市脉搏数据库四窗口演化孪生 MAPE {PROJECT_FACTS["formal_metrics"]["mape"]:.3f}%、'
         f'独立区间复核单侧 {PROJECT_FACTS["formal_metrics"]["coverage"]:.2f}%（2019H2 CQR {PROJECT_FACTS["formal_metrics"]["cqr_2019h2_coverage"]:.2f}%）、'
         f'corr {PROJECT_FACTS["formal_metrics"]["corr"]:.3f}。'
     )

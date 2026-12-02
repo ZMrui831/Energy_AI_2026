@@ -48,7 +48,7 @@ def predict_history(days: int = 14):
         },
         'metrics': {'mape': round(mape, 2), 'coverage': round(coverage, 1)},
         'half_width_mw': round(float(np.mean((hi - lo) / 2)), 1),
-        'note': '历史数据末端外推演示，非现实实时预测。曲线来自 predictions_2020H1.csv；y + q50_corr + L_new/U_new。',
+        'note': '历史数据末端外推演示，非现实实时预测。曲线来自城市脉搏数据库（y + q50_corr + L_new/U_new）。',
     }
 
 

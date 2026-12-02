@@ -99,7 +99,7 @@ def metrics():
                       'simulation': PROJECT_FACTS['simulation'],
                       'supplementary_replay': PROJECT_FACTS['supplementary_replay']},
             'scorecard': scorecard,
-            'scope': 'V5 四窗口点预测来自 final_results_v3.csv；区间覆盖来自 48 天变化期校准与 2019H2 独立 CQR'}
+            'scope': '城市脉搏数据库四窗口点预测；区间覆盖来自 48 天变化期校准与 2019H2 独立 CQR'}
 
 
 @app.get('/api/predict')

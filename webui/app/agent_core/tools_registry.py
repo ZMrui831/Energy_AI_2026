@@ -887,7 +887,7 @@ def build_urban_pulse_tool_registry(rt: Runtime, include_enhanced: bool = True) 
         }
         lines = [
             prov.to_prompt_line(),
-            f'V5 四窗口演化孪生 MAPE 均值: {mean_evo:.3f}%（无孪生基线: {mean_base:.3f}%）',
+            f'城市脉搏数据库四窗口演化孪生 MAPE 均值: {mean_evo:.3f}%（无孪生基线: {mean_base:.3f}%）',
             'XGBoost 基准 MAPE: 1.53%',
             (f'独立区间覆盖复核: 2019H2 归一化 CQR {cqr["coverage_pct"]:.2f}%（均宽 {cqr["mean_width_mw"]:.2f} MW）；'
              f'2020 负荷变化期 48 天单侧校准 {ic["calibrated_one_sided"]["pct"]:.2f}% / 双侧 {ic["calibrated_central"]["pct"]:.2f}%'),
@@ -898,7 +898,7 @@ def build_urban_pulse_tool_registry(rt: Runtime, include_enhanced: bool = True) 
             f'项目数据截止日期: {PROJECT_FACTS["data_cutoff"]}',
         ]
         summary = (
-            f'[实测] V5 四窗口演化孪生 MAPE 均值 {mean_evo:.3f}%（无孪生基线 {mean_base:.3f}%），'
+            f'[实测] 城市脉搏数据库四窗口演化孪生 MAPE 均值 {mean_evo:.3f}%（无孪生基线 {mean_base:.3f}%），'
             f'2019H2 独立 CQR 覆盖 {cqr["coverage_pct"]:.2f}%，'
             f'2020 48 天变化期校准单侧 {ic["calibrated_one_sided"]["pct"]:.2f}%（双侧 {ic["calibrated_central"]["pct"]:.2f}%），'
             f'演化孪生相关性 {formal["corr"]:.3f}。'
@@ -916,7 +916,7 @@ def build_urban_pulse_tool_registry(rt: Runtime, include_enhanced: bool = True) 
                 '48天C组备用缺口降幅': f'{rr["b_to_c_gap_reduction_pct"]:.2f}%',
                 '演化孪生相关性': f'{formal["corr"]:.3f}',
             },
-            'boundary': 'V5 四窗口点预测与 48 天变化期回放为独立窗口口径，不可混拼；模拟缺口不等同现实调度损失。',
+            'boundary': '城市脉搏数据库四窗口点预测与 48 天变化期回放为独立窗口口径，不可混拼；模拟缺口不等同现实调度损失。',
             'provenance': prov.to_dict(),
             'chart_spec': chart_spec,
         }

@@ -291,7 +291,7 @@ class ChatEngine:
                 extra = (f'独立复核区间覆盖率：2019H2 归一化 CQR 为 {FORMAL["cqr_2019h2_coverage"]:.2f}%，'
                          f'2020 48 天变化期滚动校准单侧 {FORMAL["coverage"]:.2f}%、双侧 {FORMAL["coverage_central"]:.2f}%。')
             return (f'业务数字来自本地预测、孪生和模拟工具的真实计算，不由语言模型编写或改写。'
-                    f'可信性来自多窗口可复现链路：V5 四窗口演化孪生 MAPE 均值 '
+                    f'可信性来自多窗口可复现链路：城市脉搏数据库四窗口演化孪生 MAPE 均值 '
                     f'{FORMAL["mape"]:.3f}%，无孪生基线 {FORMAL["baseline_mape"]:.3f}%；'
                     f'独立区间覆盖率经 2019H2 CQR（{FORMAL["cqr_2019h2_coverage"]:.2f}%）与 '
                     f'2020 48 天变化期滚动校准（单侧 {FORMAL["coverage"]:.2f}% / 双侧 {FORMAL["coverage_central"]:.2f}%）核验，'
@@ -304,7 +304,7 @@ class ChatEngine:
             if any(k in t for k in ('区间', '怎么算', '怎么来的', '校准', '置信')):
                 extra = (f'独立区间复核：2019H2 归一化 CQR 覆盖 {FORMAL["cqr_2019h2_coverage"]:.2f}%，'
                          f'2020 48 天变化期单侧校准 {FORMAL["coverage"]:.2f}%、双侧 {FORMAL["coverage_central"]:.2f}%。')
-            return (f'V5 多窗口正式口径：无孪生 MAPE 均值 {FORMAL["baseline_mape"]:.3f}%，'
+            return (f'城市脉搏数据库多窗口正式口径：无孪生 MAPE 均值 {FORMAL["baseline_mape"]:.3f}%，'
                     f'演化孪生 MAPE 均值 {FORMAL["mape"]:.3f}%；独立复核区间覆盖率为 2019H2 CQR '
                     f'{FORMAL["cqr_2019h2_coverage"]:.2f}%、2020 变化期 48 天单侧 {FORMAL["coverage"]:.2f}%（双侧 {FORMAL["coverage_central"]:.2f}%）。' + extra +
                     f'孪生相关性从 {FORMAL["static_corr"]:.4f} 提升到 {FORMAL["corr"]:.3f}。'
@@ -313,7 +313,7 @@ class ChatEngine:
             return (f'经独立复核的 q0.1–q0.9 校准区间覆盖率：2019H2 独立归一化 CQR 为 {FORMAL["cqr_2019h2_coverage"]:.2f}%'
                     f'（平均宽度 {FORMAL["cqr_2019h2_width_mw"]:.2f} MW）；'
                     f'2020 负荷变化期 48 天（1,152 小时）滚动校准单侧覆盖 {FORMAL["coverage"]:.2f}%、双侧覆盖 {FORMAL["coverage_central"]:.2f}%。'
-                    f'V5 归一化半宽为 {FORMAL["half_width_min"]:.2f}–{FORMAL["half_width_max"]:.2f}；'
+                    f'城市脉搏数据库归一化半宽为 {FORMAL["half_width_min"]:.2f}–{FORMAL["half_width_max"]:.2f}；'
                     '区间先由三分位数输出，再由 Split Conformal / 滚动顺序统计量在校准集上修正。'
                     '这些指标只描述历史评估，不代表现实实时预测。'), False
         if intent == 'replay':
@@ -331,7 +331,7 @@ class ChatEngine:
                     f'B（20号+均匀备用）模拟缺口 {st["B"]["gap_mwh"]:.2f} MWh（{st["B"]["gap_hours"]}h），'
                     f'C（同一20号+区间逐时备用）模拟缺口降至 {st["C"]["gap_mwh"]:.2f} MWh（{st["C"]["gap_hours"]}h），'
                     f'模拟缺口下降 {rr["b_to_c_gap_reduction_pct"]:.2f}%、多覆盖 {rr["b_to_c_extra_covered_hours"]} 小时。'
-                    '注意：该 48 天回放与 V5 四窗口（1.367%）为独立窗口口径，缺口为历史模拟值，可通过 `/api/replay` 核查。'), False
+                    '注意：该 48 天回放与城市脉搏数据库四窗口（1.367%）为独立窗口口径，缺口为历史模拟值，可通过 `/api/replay` 核查。'), False
         if intent == 'ablation':
             from .project_knowledge import inspect_project_knowledge
             facts = inspect_project_knowledge('消融实验 物理先验')['summary']
@@ -349,7 +349,7 @@ class ChatEngine:
             if any(k in t for k in ('训练', '怎么训', '如何训', '怎么学')):
                 return ('主模型为两层分位数 LSTM：随机种子 42，hidden 96，batch 64，训练 30 epochs，'
                         '输入 17 维，输出 q0.1/q0.5/q0.9。'
-                        f'V5 四窗口演化孪生 MAPE 均值 {FORMAL["mape"]:.3f}%；'
+                        f'城市脉搏数据库四窗口演化孪生 MAPE 均值 {FORMAL["mape"]:.3f}%；'
                         f'独立区间复核为 2019H2 CQR {FORMAL["cqr_2019h2_coverage"]:.2f}%、48 天变化期单侧 {FORMAL["coverage"]:.2f}%。'), False
             if any(k in t for k in ('为什么', '为啥', '而不是', '优势', '好处', '优点')):
                 return ('分位数 LSTM 一次前向直接输出 0.1/0.5/0.9 三个分位数，天然给出'

@@ -41,10 +41,40 @@ class FrontendPrecisionTests(unittest.TestCase):
 
     def test_frontend_script_has_cache_busting_version(self):
         html = INDEX_HTML.read_text(encoding='utf-8')
-        self.assertIn('/static/js/app.js?v=20261201-replay-v4', html)
-        self.assertIn('/static/css/style.css?v=20261201-replay-v4', html)
+        self.assertIn('/static/js/app.js?v=20261202-ui-v8', html)
+        self.assertIn('/static/css/style.css?v=20261202-ui-v8', html)
+        css = (ROOT / 'frontend' / 'static' / 'css' / 'style.css').read_text(encoding='utf-8')
+        for selector in ('.intel-value', '.cohort-focus b', '.sim-kpis b', '.replay-kpis b'):
+            self.assertRegex(
+                css,
+                re.compile(re.escape(selector) + r'\s*\{[^}]*color:var\(--accent\)'),
+                selector,
+            )
         self.assertIn('/api/replay', self.source)
         self.assertIn('id="replayMainChart"', html)
+        self.assertIn('makeReplayBand', self.source)
+        self.assertNotIn('bandSeries', self.source)
+        replay_section = html.split('<section v-if="tab===\'replay\'"', 1)[1].split('</section>', 1)[0]
+        replay_js = self.source.split('function drawReplayMain()', 1)[1].split('// ---------- 聊天 ----------', 1)[0]
+        for legacy_label in ('A/19号/B', 'A/B/C', '19号', '20号', 'PPT'):
+            self.assertNotIn(legacy_label, replay_section)
+            self.assertNotIn(legacy_label, replay_js)
+        for rel_path in (
+            'frontend/index.html',
+            'frontend/static/js/app.js',
+            'app/main.py',
+            'app/config.py',
+            'app/chat.py',
+            'app/project_knowledge.py',
+            'app/agent_core/data_contract.py',
+            'app/agent_core/knowledge_graph.py',
+            'app/agent_core/tools_registry.py',
+        ):
+            self.assertNotRegex(
+                (ROOT / rel_path).read_text(encoding='utf-8'),
+                re.compile(r'V5(?![.\d])'),
+                rel_path,
+            )
         self.assertIn('class="agent-scroll-area"', html)
         self.assertIn('class="agent-dock-bottom"', html)
         self.assertIn('renderMarkdown', self.source)

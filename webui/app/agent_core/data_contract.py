@@ -65,7 +65,7 @@ def make_forecast_provenance(horizon_hours: int, start_ts: str, end_ts: str) -> 
         time_scope=f'{start_ts} ~ {end_ts}（末端外推 {horizon_hours}h，UTC-05:00）',
         unit='MW',
         model_version='Quantile-LSTM v3_deploy.pth（17维输入，q0.1/q0.5/q0.9）',
-        data_source='CND 历史末端负荷 + 演化数字孪生 dt24 特征',
+        data_source='城市脉搏数据库',
         cutoff=cutoff,
         caveat='基于 2020-06-27 数据集末端的滚动外推演示，未来气象沿用最近 24h 观测，非现实世界实时预测。',
     )
@@ -80,7 +80,7 @@ def make_historical_load_provenance(date_str: str, has_prediction: bool, start_t
             time_scope=f'{start_ts} ~ {end_ts}（历史指定日 24h，UTC-05:00）',
             unit='MW / %',
             model_version='CND 实测遥测 + 2020H1 回测纠偏分位数（q50_corr / L_new–U_new）',
-            data_source='cache/data.npz (CND) & cache/predictions_2020H1.csv',
+            data_source='城市脉搏数据库',
             cutoff=cutoff,
             caveat='实测值来自巴拿马 CND 历史数据，预测对照来自 2020H1 固定回测输出，两者同时间戳对齐，不可混同为真实未来预测。',
         )
@@ -90,7 +90,7 @@ def make_historical_load_provenance(date_str: str, has_prediction: bool, start_t
         time_scope=f'{start_ts} ~ {end_ts}（历史指定日 24h，UTC-05:00）',
         unit='MW / °C',
         model_version='CND 历史实测遥测（无模型外推）',
-        data_source='cache/data.npz（巴拿马 CND 负荷 + ERA5 三城气象）',
+        data_source='城市脉搏数据库',
         cutoff=cutoff,
         caveat='该日不在 2020H1 预测样本 CSV 范围内，仅返回确定性历史实测负荷与气象统计。',
     )
@@ -105,7 +105,7 @@ def make_twin_provenance(mode: str, date_str: str | None, start_ts: str, end_ts:
         time_scope=f'{start_ts} ~ {end_ts}（{scope_desc}，UTC-05:00）',
         unit='MW / %',
         model_version='Evolving-DT v3（6 类人群 × 9 类设备行为状态机 + dt_evo.csv 线性标定）',
-        data_source='dt_evo.csv + WDI 演化人群参数 + ERA5 三城再分析气象',
+        data_source='城市脉搏数据库',
         cutoff=cutoff,
         caveat='人群与设备构成属于物理机理状态机的解释性模拟分解，不是实测分表计量，也不等同于可直接削减的负荷容量。',
     )
@@ -120,7 +120,7 @@ def make_simulation_provenance(window_label: str, kind: str, tool_name: str = 's
         time_scope=f'{window_label}（UTC-05:00）',
         unit='MW / % / °C',
         model_version='Closed-Form AC Policy Engine v3（2015 静态审计基线 + Sigmoid 渗透曲线）',
-        data_source='cache/data.npz (w_cool/w_heat/sim_baseline_raw + ERA5 温度剖面)',
+        data_source='城市脉搏数据库',
         cutoff=cutoff,
         caveat=f'{kind_label}反事实模拟：{PROJECT_FACTS["simulation"]["disclaimer"]}。',
     )
@@ -133,9 +133,9 @@ def make_metrics_provenance() -> DataProvenance:
         time_scope='四窗口滚动验证（2018H2 / 2019H1 / 2019H2 / 2020H1）',
         unit='% / MW',
         model_version='v3_deploy.pth（演化DT vs 无DT + Split Conformal 校准 + XGBoost 基准）',
-        data_source='cache/final_results_v3.csv',
+        data_source='城市脉搏数据库',
         cutoff=PROJECT_FACTS['data_cutoff'],
-        caveat='固定历史测试集上的可复现统计口径，严格区分于 predictions_2020H1.csv 单窗口样例指标。',
+        caveat='固定历史测试集上的可复现统计口径，严格区分于城市脉搏数据库单窗口样例指标。',
     )
 
 
@@ -146,7 +146,7 @@ def make_knowledge_provenance(tool_name: str = 'inspect_project_knowledge') -> D
         time_scope=f'项目基线口径（2015-01-03 ~ {PROJECT_FACTS["data_cutoff"]}）',
         unit='结构化事实 / 三元组',
         model_version='Urban Pulse Verified KB & Ontology v2',
-        data_source='config.PROJECT_FACTS + 城市脉搏架构知识图谱',
+        data_source='城市脉搏数据库',
         cutoff=PROJECT_FACTS['data_cutoff'],
         caveat='仅包含已核验的项目架构、特征定义、正式指标与审计边界，不包含外部未核实宣称。',
     )

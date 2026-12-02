@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#8f1414">
   <title>城市脉搏 · 电力负荷预测与数字孪生</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/static/css/style.css?v=20261201-replay-v4">
+  <link rel="stylesheet" href="/static/css/style.css?v=20261202-ui-v8">
 </head>
 <body>
 <div id="app" v-cloak class="app-shell">
@@ -19,7 +19,6 @@
       </div>
       <div class="brand-copy"><strong>城市脉搏</strong><small>电力负荷预测与数字孪生</small></div>
     </div>
-    <div class="nav-caption">功能导航</div>
     <nav class="side-nav" aria-label="系统导航">
       <button v-for="p in pages" :key="p.id" :class="['side-nav-item', {active: tab===p.id}]" @click="switchTab(p.id)">
         <span class="nav-icon" aria-hidden="true">
@@ -52,15 +51,14 @@
       </div>
     </div>
     <div class="sidebar-bottom">
-      <div class="system-badge"><div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><b>本地推理节点</b><small>支持离线运行与核查</small></div></div>
-      <div class="side-meta"><span>数据对象</span><b>巴拿马 · UTC-05:00</b><span>核心模型</span><b>分位数 LSTM + 演化孪生</b></div>
+      <div class="system-badge"><div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><b>本地推理节点</b></div></div>
+      <div class="side-meta"><span>数据对象</span><b>巴拿马 · UTC-05:00</b></div>
     </div>
   </aside>
 
   <div class="workspace">
     <header class="topbar">
       <div class="breadcrumb"><span>城市脉搏</span><i>/</i><b>{{ currentPage.name }}</b></div>
-      <div class="telemetry-strip" aria-label="系统参数"><span>1h 步长</span><i></i><span>17D Q-LSTM</span><i></i><span>6×6×9 孪生状态机</span></div>
       <div class="top-actions">
         <div class="runtime-state"><span :class="['state-dot', healthOk ? 'online' : 'warning']"></span><div><small>后端服务</small><b>{{ healthOk ? '运行正常' : '正在连接' }}</b></div></div>
         <div class="runtime-state"><span :class="['state-dot', qwenReady ? 'online' : 'fallback']"></span><div><small>问答模式</small><b>{{ qwenReady ? 'Qwen2.5 就绪' : '规则引擎' }}</b></div></div>
@@ -123,7 +121,6 @@
             <button class="toggle-pill" :class="{on: fcShowRawQ}" @click="toggleRawQuantiles()"><i></i>原始 q0.1 / q0.9</button>
             <button class="toggle-pill" :class="{on: fcAutoScale}" @click="toggleYAxisScale()"><i></i>{{ fcAutoScale ? '纵轴聚焦' : '纵轴从 0 起' }}</button>
             <button v-if="finalScorecard.length" class="scorecard-trigger" @click="showScorecard=true">四窗口成绩单</button>
-            <span class="mode-label">{{ fcMode==='next24' ? '末端外推演示 · 非现实实时预测' : '历史回放 · 2020H1 样例' }}</span>
           </div>
         </div>
         <div class="forecast-layout">
@@ -132,15 +129,14 @@
             <div class="chart-wrap"><div id="fcChart" class="chart chart-fc"></div><div v-if="fcLoading" class="loading-mask"><span></span>模型推理中…</div></div>
             <div v-if="fcError" class="error-strip">{{ fcError }}<button @click="loadForecast(fcMode)">重新加载</button></div>
             <div class="chart-bottom-meta">
-              <div class="chart-legend-note"><span><i class="actual"></i>实测负荷</span><span><i class="median"></i>{{ fcMode==='next24' ? '外推中位数 (q0.5)' : '纠偏中位数 (q0.5)' }}</span><span><i class="band"></i>校准分位数区间</span><span v-if="fcShowRawQ"><i class="raw-q"></i>{{ fcMode==='next24' ? '分位数边界 (q0.1/q0.9)' : '原始 q0.1 / q0.9' }}</span><span v-if="fcMode==='next24'"><i class="twin-line"></i>演化孪生基线</span></div>
               <div class="chart-hint" v-if="fcData">点击实测或预测曲线上的任意时点，即可进入数字孪生页查看该时刻的人群与设备构成。</div>
             </div>
           </article>
           <aside class="forecast-aside">
-            <article class="intel-card peak" v-if="fcData"><span class="intel-label">窗口预测峰值</span><div class="intel-value">{{ fcData.peak.value }}<em>MW</em></div><b>{{ fcData.peak.time }}</b><p>{{ fcMode==='next24' ? '分位数 LSTM 末端外推峰值' : '所选历史窗口预测峰值' }}</p><button class="text-action" @click="goDtFromForecast(fcData.peak.time)">查看峰值构成</button></article>
-            <article class="intel-card intel-card-lg" v-if="fcData"><span class="intel-label">区间平均半宽</span><div class="intel-value small">± {{ fcData.half_width_mw }}<em>MW</em></div><b>{{ fcMode==='next24' ? 'q0.1 / q0.9' : 'L_new / U_new' }}</b><p>{{ fcMode==='next24' ? '分位数预测区间平均半宽' : 'Split Conformal 校准后半宽' }}</p></article>
-            <article class="intel-card intel-card-lg" v-if="fcData && fcMode==='history' && fcData.metrics"><span class="intel-label">样例窗口核查</span><div class="dual-value"><div><b>{{ fcData.metrics.mape }}%</b><small>MAPE</small></div><div><b>{{ fcData.metrics.coverage }}%</b><small>覆盖率</small></div></div><p>当前可视窗口的样例统计</p></article>
-            <article class="intel-card intel-card-lg intel-card-next24" v-if="fcData && fcMode==='next24'"><span class="intel-label">外推基准</span><div class="dual-value"><div><b>2020-06-27</b><small>外推起点</small></div><div><b>{{ fcHours }}h</b><small>外推步长</small></div></div><p>基于最近 48h 实测与演化孪生滚动推理</p></article>
+            <article class="intel-card peak" v-if="fcData"><span class="intel-label">窗口预测峰值</span><div class="intel-value">{{ fcData.peak.value }}<em>MW</em></div><b>{{ fcData.peak.time }}</b><button class="text-action" @click="goDtFromForecast(fcData.peak.time)">查看峰值构成</button></article>
+            <article class="intel-card intel-card-lg" v-if="fcData"><span class="intel-label">区间平均半宽</span><div class="intel-value small">± {{ fcData.half_width_mw }}<em>MW</em></div><p>{{ fcMode==='next24' ? '分位数预测区间平均半宽' : 'Split Conformal 校准后半宽' }}</p></article>
+            <article class="intel-card intel-card-lg" v-if="fcData && fcMode==='history' && fcData.metrics"><span class="intel-label">样例窗口核查</span><div class="dual-value"><div><b>{{ fcData.metrics.mape }}%</b><small>MAPE</small></div><div><b>{{ fcData.metrics.coverage }}%</b><small>覆盖率</small></div></div></article>
+            <article class="intel-card intel-card-lg intel-card-next24" v-if="fcData && fcMode==='next24'"><span class="intel-label">外推基准</span><div class="dual-value"><div><b>2020-06-27</b><small>外推起点</small></div><div><b>{{ fcHours }}h</b><small>外推步长</small></div></div></article>
             <article class="model-card" v-if="systemFacts"><span>模型规格</span><b>分位数 LSTM · {{ systemFacts.model.input_dim }} 维输入</b><p>负荷上下文 1 + 特征 {{ systemFacts.model.feature_dim }} · 隐层 {{ systemFacts.model.hidden }} · {{ systemFacts.model.layers }} 层</p></article>
           </aside>
         </div>
@@ -156,7 +152,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="scorecard-note">V5 四窗口点预测成绩与 XGBoost 基准（1.53%）表现相当；独立区间覆盖复核为 2019H2 归一化 CQR 87.27%、2020 负荷变化期 48 天单侧 91.75%（双侧 90.97%），详见「变化期回放」页。</p>
+            <p class="scorecard-note">城市脉搏数据库四窗口点预测成绩与 XGBoost 基准（1.53%）表现相当；独立区间覆盖复核为 2019H2 归一化 CQR 87.27%、2020 负荷变化期 48 天单侧 91.75%（双侧 90.97%），详见「变化期回放」页。</p>
           </article>
         </div>
       </section>
@@ -167,13 +163,12 @@
           <div class="command-right">
             <div v-if="dtMode==='date'" class="dt-quick-dates" role="group" aria-label="典型日期"><button v-for="q in dtQuickDates" :key="q.date" :class="{on: dtDate===q.date}" @click="loadDt('date', q.date)">{{ q.label }}</button></div>
             <label v-if="dtMode==='date'">场景日期<input type="date" v-model="dtDate" min="2015-01-03" max="2020-06-27" @change="loadDt('date', dtDate)"></label>
-            <span class="mode-label">6 类人群 × 9 类设备行为状态机</span>
           </div>
         </div>
         <div class="dt-link-note" v-if="dtMarkTime">联动定位：预测峰值时刻 <b>{{ dtMarkTime }}</b> 已在图中标注，人群比例按年份演化。<button @click="switchTab('forecast')">返回负荷预测</button></div>
         <div class="dt-layout">
           <article class="panel dt-main-panel">
-            <div class="panel-head"><div><h2>人群负荷贡献剖面</h2></div><span class="interaction-tip">点击曲线或下方人群卡片查看设备明细</span></div>
+            <div class="panel-head"><div><h2>人群负荷贡献剖面</h2></div><span class="interaction-tip">点击人群查看明细</span></div>
             <div class="chart-wrap"><div id="dtChart" class="chart chart-dt"></div><div v-if="dtLoading" class="loading-mask twin"><span></span>孪生演算中…</div></div>
             <div class="cohort-grid" v-if="dtData"><button v-for="c in dtData.cohorts" :key="c" :class="['cohort-card', {active: dtSelCohort===c}]" @click="selCohort(c)"><div class="cohort-head"><b>{{ c }}</b><em>{{ (dtData.cohort_ratios[c]*100).toFixed(0) }}%</em></div><small>{{ Number(dtData.cohort_populations[c]).toLocaleString() }} 人</small></button></div>
           </article>
@@ -204,13 +199,13 @@
       <section v-if="tab==='replay'" class="page replay-page">
         <div class="command-bar">
           <div class="mode-switch">
-            <button :class="{on: replayView==='peak'}" @click="switchReplayView('peak')">峰值预测对照 (A/19号/B)</button>
-            <button :class="{on: replayView==='reserve'}" @click="switchReplayView('reserve')">逐时备用回放 (A/B/C)</button>
+            <button :class="{on: replayView==='peak'}" @click="switchReplayView('peak')">峰值预测对照</button>
+            <button :class="{on: replayView==='reserve'}" @click="switchReplayView('reserve')">区间备用回放</button>
           </div>
           <div class="command-right">
             <div class="dt-quick-dates" role="group" aria-label="回放典型窗口">
-              <button :class="{on: replayPreset==='peak'}" @click="loadReplay('peak')">4月16–17日 (PPT峰值)</button>
-              <button :class="{on: replayPreset==='reserve'}" @click="loadReplay('reserve')">5月5日 (PPT备用)</button>
+              <button :class="{on: replayPreset==='peak'}" @click="loadReplay('peak')">4月16–17日 (峰值示例)</button>
+              <button :class="{on: replayPreset==='reserve'}" @click="loadReplay('reserve')">5月5日 (备用示例)</button>
               <button :class="{on: replayPreset==='all'}" @click="loadReplay('all')">全部 48 天</button>
             </div>
             <label>单日切片<input type="date" v-model="replayDate" min="2020-03-26" max="2020-05-12" @change="selectReplayDate(replayDate)"></label>
@@ -223,32 +218,17 @@
         </div>
 
         <div class="replay-kpis" v-if="replayData">
-          <article class="saving-kpi">
-            <span>20号峰值校正 MAPE</span>
-            <div><b>{{ replayData.summary.point_metrics.peak20_mw.mape_pct.toFixed(2) }}</b><em>%</em></div>
-            <p>A 无孪生 {{ replayData.summary.point_metrics.no_twin_mw.mape_pct.toFixed(2) }}% · 19号 {{ replayData.summary.point_metrics.service_twin_mw.mape_pct.toFixed(2) }}%</p>
-          </article>
-          <article>
-            <span>日峰值大小 MAE</span>
-            <div><b>{{ replayData.summary.point_metrics.peak20_mw.peak_size_mae_mw.toFixed(2) }}</b><em>MW</em></div>
-            <p>较 A 下降 42.3% · 峰时偏差 {{ replayData.summary.point_metrics.peak20_mw.peak_time_error_h.toFixed(2) }}h</p>
-          </article>
-          <article>
-            <span>校准单侧覆盖率</span>
-            <div><b>{{ replayData.summary.interval_coverage.calibrated_one_sided.pct.toFixed(2) }}</b><em>%</em></div>
-            <p>双侧 {{ replayData.summary.interval_coverage.calibrated_central.pct.toFixed(2) }}% · 2019H2 CQR {{ replayData.cqr_2019h2.coverage_pct.toFixed(1) }}%</p>
-          </article>
-          <article class="saving-kpi">
-            <span>C 相对 B 模拟缺口</span>
-            <div><b>-{{ replayData.summary.reserve_replay.b_to_c_gap_reduction_pct.toFixed(1) }}</b><em>%</em></div>
-            <p>{{ replayData.summary.reserve_replay.strategies.C.gap_mwh.toFixed(1) }} vs {{ replayData.summary.reserve_replay.strategies.B.gap_mwh.toFixed(1) }} MWh · 多覆盖 {{ replayData.summary.reserve_replay.b_to_c_extra_covered_hours }}h</p>
+          <article v-for="kpi in replayKpis" :key="kpi.key" :class="kpi.accent ? 'saving-kpi' : ''">
+            <span>{{ kpi.label }}</span>
+            <div><b>{{ kpi.value }}</b><em>{{ kpi.unit }}</em></div>
+            <p>{{ kpi.desc }}</p>
           </article>
         </div>
 
         <div class="replay-layout">
           <article class="panel replay-main-panel">
             <div class="panel-head">
-              <div><h2>{{ replayView==='peak' ? '负荷变化期逐时点预测与校准区间' : '等预算供给线与实测负荷对比' }}</h2></div>
+              <div><h2>{{ replayView==='peak' ? '负荷变化期逐时点预测与校准覆盖区间' : '数字孪生校准覆盖区间与等预算备用回放' }}</h2></div>
               <span class="interval-chip" v-if="replayData">{{ replayData.window.label }} · {{ replayData.window_stats.hours }}h</span>
             </div>
             <div class="chart-wrap">
@@ -258,25 +238,45 @@
           </article>
           <aside class="panel replay-side-panel">
             <div class="panel-head compact">
-              <div><h2>{{ replayView==='peak' ? '48 天峰值误差分解 (MW)' : (replayPreset==='all' ? '48 天逐日模拟缺口对比 (MWh)' : '逐时备用分配对比 (MW)') }}</h2></div>
+              <div><h2>{{ replayView==='peak' ? '48 天峰值误差对比 (MW)' : (replayPreset==='all' ? '48 天逐日模拟缺口对比 (MWh)' : '逐时备用分配对比 (MW)') }}</h2></div>
             </div>
             <div class="chart-wrap">
               <div id="replaySubChart" class="chart chart-replay-sub"></div>
             </div>
             <div class="replay-table-wrap" v-if="replayData">
-              <table class="replay-table">
-                <thead><tr><th>策略 (48天)</th><th>供给覆盖</th><th>缺口小时</th><th>模拟缺口 (MWh)</th><th>最大缺口 (MW)</th></tr></thead>
+              <table v-if="replayView==='peak'" class="replay-table">
+                <thead><tr><th>点预测口径 (48天)</th><th>总体 MAPE</th><th>日峰值 MAE</th><th>实测峰时 MAE</th><th>峰时偏差</th></tr></thead>
                 <tbody>
-                  <tr v-for="k in ['A', 'B', 'C']" :key="k" :class="{highlight: k==='C'}">
-                    <td><b>{{ k }}</b></td>
-                    <td>{{ replayData.summary.reserve_replay.strategies[k].supply_coverage_pct.toFixed(2) }}%</td>
-                    <td>{{ replayData.summary.reserve_replay.strategies[k].gap_hours }}h</td>
-                    <td>{{ replayData.summary.reserve_replay.strategies[k].gap_mwh.toFixed(2) }}</td>
-                    <td>{{ replayData.summary.reserve_replay.strategies[k].max_gap_mw.toFixed(2) }}</td>
+                  <tr>
+                    <td><b>无孪生预测</b></td>
+                    <td>{{ replayData.summary.point_metrics.no_twin_mw.mape_pct.toFixed(2) }}%</td>
+                    <td>{{ replayData.summary.point_metrics.no_twin_mw.peak_size_mae_mw.toFixed(2) }} MW</td>
+                    <td>{{ replayData.summary.point_metrics.no_twin_mw.true_peak_hour_mae_mw.toFixed(2) }} MW</td>
+                    <td>{{ replayData.summary.point_metrics.no_twin_mw.peak_time_error_h.toFixed(2) }}h</td>
+                  </tr>
+                  <tr class="highlight">
+                    <td><b>数字孪生校准</b></td>
+                    <td>{{ replayData.summary.point_metrics.peak20_mw.mape_pct.toFixed(2) }}%</td>
+                    <td>{{ replayData.summary.point_metrics.peak20_mw.peak_size_mae_mw.toFixed(2) }} MW</td>
+                    <td>{{ replayData.summary.point_metrics.peak20_mw.true_peak_hour_mae_mw.toFixed(2) }} MW</td>
+                    <td>{{ replayData.summary.point_metrics.peak20_mw.peak_time_error_h.toFixed(2) }}h</td>
                   </tr>
                 </tbody>
               </table>
-              <p class="replay-footnote">48 天独立回放口径，共享日预算约 {{ replayData.summary.reserve_replay.shared_budget_mw_h.toFixed(1) }} MW·h（上限 60 MW）；模拟缺口不等同现实调度结果，与 V5 四窗口成绩独立。</p>
+              <table v-else class="replay-table">
+                <thead><tr><th>备用策略 (48天)</th><th>供给覆盖</th><th>缺口小时</th><th>模拟缺口 (MWh)</th><th>最大缺口 (MW)</th></tr></thead>
+                <tbody>
+                  <tr v-for="row in replayReserveRows" :key="row.label" :class="{highlight: row.highlight}">
+                    <td><b>{{ row.label }}</b></td>
+                    <td>{{ row.supply_coverage_pct.toFixed(2) }}%</td>
+                    <td>{{ row.gap_hours }}h</td>
+                    <td>{{ row.gap_mwh.toFixed(2) }}</td>
+                    <td>{{ row.max_gap_mw.toFixed(2) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="replay-footnote" v-if="replayView==='peak'">48 天独立回放（2020-03-26 至 2020-05-12），与城市脉搏数据库四窗口成绩独立。</p>
+              <p class="replay-footnote" v-else>48 天等预算回放（总预算 {{ replayData.summary.reserve_replay.shared_budget_mw_h.toFixed(1) }} MW·h，上限 60 MW），模拟缺口与四窗口成绩独立。</p>
             </div>
           </aside>
         </div>
@@ -299,7 +299,7 @@
           <article class="panel chat-panel">
             <div class="panel-head"><div><h2>本地小模型问答</h2></div><div class="local-chat-tools"><span :class="['agent-status', qwenReady ? 'ready' : 'demo']"><i :class="qwenReady ? 'online' : 'fallback'"></i>{{ chatStatus }}</span><button class="local-clear-chat" @click="clearLocalChat" :disabled="chatBusy || chatMsgs.length===0">清空对话</button></div></div>
             <div class="chat-body" ref="chatBody">
-              <div class="agent-welcome" v-if="chatMsgs.length===0"><h3>本地语言模型问答入口</h3><p>通过确定性意图路由查询真实接口，业务数值直接来自本地工具计算；未启用本地生成模型时自动由本地规则引擎直出，离线可用。</p></div>
+              <div class="agent-welcome" v-if="chatMsgs.length===0"><h3>本地语言模型问答入口</h3><p>基于本地规则与真实接口核验输出，支持离线查询。</p></div>
               <div v-for="(m, i) in chatMsgs" :key="i" :class="['msg', m.role]"><span class="avatar">{{ m.role==='user' ? '问' : '答' }}</span><div><div class="msg-bubble">{{ m.text }}</div><div class="msg-meta" v-if="m.meta">{{ m.meta }}</div></div></div>
               <div v-if="chatBusy" class="msg assistant"><span class="avatar">答</span><div class="msg-bubble thinking"><i></i><i></i><i></i><span>正在查询能源引擎</span></div></div>
             </div>
@@ -333,7 +333,7 @@
                 <div v-if="!activeAgentSession || activeAgentSession.messages.length===0" class="agent-empty-state">
                   <div class="agent-simple-welcome">
                     <h2>城市脉搏智能体</h2>
-                    <p>内置通用问答内核与能源六要素语义中间层；一句话联合查询历史/未来高峰、同刻孪生构成与多空调阈值情景对比，并支持知识图谱与上传表格泛化分析。</p>
+                    <p>支持负荷高峰联合查询、孪生分解、多阈值对比、知识图谱与表格分析。</p>
                   </div>
                   <div class="agent-simple-suggestions">
                     <span>示例任务</span>
@@ -406,7 +406,6 @@
                 <input v-model="agentInput" placeholder="输入任意通用问题，或负荷预测、历史高峰联合分析、空调对比、知识图谱任务…" @keyup.enter="runAgent(agentInput)" :disabled="agentBusy">
                 <div class="agent-input-foot">
                   <div class="agent-input-left">
-                    <small>{{ agentModelStatus }}</small>
                     <input ref="tableFileInput" type="file" accept=".csv,.tsv,.txt" style="display:none" @change="onUploadTableFile">
                     <button type="button" class="agent-upload-btn" @click="triggerTableUpload" :disabled="agentBusy">上传表格 (.csv)</button>
                     <span v-if="uploadedTable" class="agent-table-chip"><b>{{ uploadedTable.filename }} ({{ uploadedTable.rows }}行)</b><button type="button" aria-label="移除表格" @click="clearUploadedTable">×</button></span>
@@ -415,7 +414,6 @@
                 </div>
               </div>
             </div>
-            <div class="agent-simple-foot"><span>多轮对话上下文参与后续规划 · SSE 流式输出</span><span>Tavily 全网只读检索 · Crossref 学术核验 · SSRF 安全防护</span></div>
           </article>
         </div>
         <div v-if="agentSessionMenu.visible" class="agent-session-context" role="menu" aria-label="会话操作菜单" :style="{left:agentSessionMenu.x+'px',top:agentSessionMenu.y+'px'}" @click.stop>
@@ -425,13 +423,13 @@
       </section>
     </main>
 
-    <footer class="footer"><span>城市脉搏 · 第二届全国“AI+能源”大学生科技创新竞赛</span><span>FastAPI · Vue 3 · ECharts · PyTorch</span><span v-if="deployedInfo">V5 四窗口平均 MAPE {{ deployedInfo.mape }}% · 变化期校准单侧覆盖 {{ deployedInfo.coverage }}%</span></footer>
+    <footer class="footer"><span>城市脉搏 · 第二届全国“AI+能源”大学生科技创新竞赛</span><span>城市脉搏数据库</span></footer>
   </div>
   <transition name="toast"><div v-if="toast" class="toast"><span>!</span>{{ toast }}<button @click="toast=''">×</button></div></transition>
 </div>
 
 <script src="/static/vendor/vue.global.prod.js"></script>
 <script src="/static/vendor/echarts.min.js"></script>
-<script src="/static/js/app.js?v=20261201-replay-v4"></script>
+<script src="/static/js/app.js?v=20261202-ui-v8"></script>
 </body>
 </html>
