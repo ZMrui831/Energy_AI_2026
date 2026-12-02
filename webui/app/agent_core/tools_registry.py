@@ -891,9 +891,9 @@ def build_urban_pulse_tool_registry(rt: Runtime, include_enhanced: bool = True) 
             'XGBoost 基准 MAPE: 1.53%',
             (f'独立区间覆盖复核: 2019H2 归一化 CQR {cqr["coverage_pct"]:.2f}%（均宽 {cqr["mean_width_mw"]:.2f} MW）；'
              f'2020 负荷变化期 48 天单侧校准 {ic["calibrated_one_sided"]["pct"]:.2f}% / 双侧 {ic["calibrated_central"]["pct"]:.2f}%'),
-            (f'48 天变化期补充回放: 20 号峰值校正 MAPE {replay["point_metrics"]["peak20_mw"]["mape_pct"]:.3f}%'
+            (f'48 天变化期补充回放: 数字孪生校准 MAPE {replay["point_metrics"]["peak20_mw"]["mape_pct"]:.3f}%'
              f'（日峰值 MAE {replay["point_metrics"]["peak20_mw"]["peak_size_mae_mw"]:.2f} MW），'
-             f'区间逐时备用 C 相比均匀备用 B 模拟缺口下降 {rr["b_to_c_gap_reduction_pct"]:.2f}%'),
+             f'区间备用相对均匀备用模拟缺口下降 {rr["b_to_c_gap_reduction_pct"]:.2f}%'),
             f'数字孪生相关性 corr: 演化孪生 {formal["corr"]:.3f} vs 静态孪生 {formal["static_corr"]:.4f}',
             f'项目数据截止日期: {PROJECT_FACTS["data_cutoff"]}',
         ]
@@ -913,7 +913,7 @@ def build_urban_pulse_tool_registry(rt: Runtime, include_enhanced: bool = True) 
                 'XGBoost基准': '1.53%',
                 '2019H2独立CQR覆盖': f'{cqr["coverage_pct"]:.2f}%',
                 '48天变化期单侧覆盖': f'{ic["calibrated_one_sided"]["pct"]:.2f}%（双侧 {ic["calibrated_central"]["pct"]:.2f}%）',
-                '48天C组备用缺口降幅': f'{rr["b_to_c_gap_reduction_pct"]:.2f}%',
+                '48天区间备用缺口降幅': f'{rr["b_to_c_gap_reduction_pct"]:.2f}%',
                 '演化孪生相关性': f'{formal["corr"]:.3f}',
             },
             'boundary': '城市脉搏数据库四窗口点预测与 48 天变化期回放为独立窗口口径，不可混拼；模拟缺口不等同现实调度损失。',

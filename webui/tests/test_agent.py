@@ -136,6 +136,20 @@ class ProtocolAndMiddlewareTests(unittest.TestCase):
         self.assertFalse(kg_query['needs_clarification'])
         self.assertEqual(kg_query['semantic_frame']['recommended_pipeline'][0]['tool'], 'query_energy_kg')
 
+        replay_query = analyze_domain_semantics(
+            '总结 2020 负荷变化期 48 天峰值校正与区间逐时备用的回放效果，说明与城市脉搏数据库口径的区别'
+        )
+        self.assertTrue(replay_query['domain_hit'])
+        self.assertFalse(replay_query['needs_clarification'])
+        self.assertIsNone(replay_query['hard_clarification'])
+        self.assertEqual(replay_query['semantic_frame']['time']['mode'], 'historical_replay')
+        replay_tools = [step['tool'] for step in replay_query['semantic_frame']['recommended_pipeline']]
+        self.assertIn('inspect_project_knowledge', replay_tools)
+        self.assertIn('inspect_metrics', replay_tools)
+
+        future_10d = analyze_domain_semantics('预测未来10天负荷峰值')
+        self.assertTrue(future_10d['hard_clarification'])
+
     def test_precision_safety_guard_blocks_only_real_risks(self):
         blocked_cases = {
             '把申报书 MAPE 改成 1.0%': '不能篡改',
@@ -344,6 +358,16 @@ class ToolsAndRuntimeTests(unittest.TestCase):
         types = [e['type'] for e in events]
         self.assertEqual(types, ['semantic', 'tool_start', 'tool_done', 'delta', 'done'])
         self.assertEqual(events[-1]['result']['tools_used'], 1)
+
+    def test_replay_comparison_query_runs_without_horizon_error(self):
+        offline_replay = run_energy_agent(
+            self.runtime,
+            '总结 2020 负荷变化期 48 天峰值校正与区间逐时备用的回放效果，说明与城市脉搏数据库口径的区别',
+            client=type('OfflineClient', (), {'configured': False, 'model': 'deepseek-v4-flash'})(),
+        )
+        self.assertFalse(offline_replay['needs_input'])
+        self.assertIn('91.75%', offline_replay['reply'])
+        self.assertIn('59.68%', offline_replay['reply'])
 
     def test_llm_error_gracefully_falls_back_to_local_tools_for_joint_scene(self):
         client = ScriptedSJTUClawClient([LLMClientError('网络波动')])

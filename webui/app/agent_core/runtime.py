@@ -191,6 +191,7 @@ def _offline_tool_calls(
 
     frame = semantics.get('semantic_frame') or {}
     pipeline = list(frame.get('recommended_pipeline') or [])
+    is_replay = (frame.get('time') or {}).get('mode') == 'historical_replay'
 
     # 知识图谱请求
     if any(step.get('tool') == 'query_energy_kg' for step in pipeline) and registry.get_definition('query_energy_kg'):
@@ -211,15 +212,15 @@ def _offline_tool_calls(
         '消融', '物理先验', '混合建模', '发表', 'ieee', '气候', '温度列', '数据剖面',
         '什么叫', '什么是', '区别', '工作原理', '架构',
     )
-    wants_project = any(k in lowered for k in project_terms)
+    wants_project = is_replay or any(k in lowered for k in project_terms)
     wants_literature = any(k in lowered for k in ('论文', '文献', 'doi')) and not wants_project
-    wants_forecast = comprehensive or any(k in lowered for k in (
+    wants_forecast = (not is_replay) and (comprehensive or any(k in lowered for k in (
         '高峰', '峰值', '未来', '明天', '后天', '走势', '预测负荷', '负荷预测', '工作日', '周末',
-    ))
-    wants_twin = comprehensive or (not wants_project and any(k in lowered for k in (
-        '孪生', '人群', '设备', '构成', '来源', '谁在用', '工业人口',
     )))
-    wants_metrics = comprehensive or any(k in lowered for k in ('可信', '准确', '精度', 'mape', 'mae', '覆盖', '误差'))
+    wants_twin = (not is_replay) and (comprehensive or (not wants_project and any(k in lowered for k in (
+        '孪生', '人群', '设备', '构成', '来源', '谁在用', '工业人口',
+    ))))
+    wants_metrics = is_replay or comprehensive or any(k in lowered for k in ('可信', '准确', '精度', 'mape', 'mae', '覆盖', '误差'))
     action = semantics.get('temperature_action') or {}
     wants_sim = bool(deltas or include_shutdown or action.get('mode') in ('delta', 'shutdown')) or (
         any(k in lowered for k in ('空调', '节能', '削峰', '阈值', '模拟')) and not wants_project

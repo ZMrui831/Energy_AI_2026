@@ -26,6 +26,9 @@ class LocalAssistantAcceptanceTests(unittest.TestCase):
         self.assertIn('系统真实预测接口返回', result['reply'])
         self.assertIn('2020-06-27', result['reply'])
         self.assertIn('不是现实世界实时预测', result['reply'])
+        self.assertIn('本地规则引擎', result['model_status'])
+        self.assertNotIn('ModuleNotFoundError', result['model_status'])
+        self.assertNotIn('test', result['model_status'])
 
     def test_02_out_of_range_forecast_has_no_invented_result(self):
         result = self.answer('预测未来十天的负荷和天气')

@@ -21,8 +21,8 @@ def _build_replay_facts() -> tuple[str, ...]:
     cqr = s['cqr_2019h2']
     return (
         f"负荷变化期独立历史回放窗口为 {s['start'][:16]} 至 {s['end_inclusive'][:16]}（{s['n_days']} 天 / {s['n_hours']} 小时，巴拿马本地钟点）。",
-        (f"点预测与峰值校正（A 无孪生 → 19号服务孪生 → B 20号孪生+峰值校正）："
-         f"MAPE 由 {pm['no_twin_mw']['mape_pct']:.3f}% 降至 {pm['service_twin_mw']['mape_pct']:.3f}% 再降至 {pm['peak20_mw']['mape_pct']:.3f}%；"
+        (f"点预测与峰值校准（无孪生预测 → 数字孪生校准）："
+         f"MAPE 由 {pm['no_twin_mw']['mape_pct']:.3f}% 降至 {pm['peak20_mw']['mape_pct']:.3f}%；"
          f"日峰值大小 MAE 由 {pm['no_twin_mw']['peak_size_mae_mw']:.2f} MW 降至 {pm['peak20_mw']['peak_size_mae_mw']:.2f} MW；"
          f"实测峰时 MAE 由 {pm['no_twin_mw']['true_peak_hour_mae_mw']:.2f} MW 降至 {pm['peak20_mw']['true_peak_hour_mae_mw']:.2f} MW；"
          f"峰值时刻偏差由 {pm['no_twin_mw']['peak_time_error_h']:.2f}h 降至 {pm['peak20_mw']['peak_time_error_h']:.2f}h。"),
@@ -31,10 +31,10 @@ def _build_replay_facts() -> tuple[str, ...]:
          f"滚动校准单侧 {ic['calibrated_one_sided']['pct']:.2f}%（{ic['calibrated_one_sided']['covered_hours']}/{s['n_hours']}）、"
          f"双侧 {ic['calibrated_central']['pct']:.2f}%（{ic['calibrated_central']['covered_hours']}/{s['n_hours']}）。"),
         (f"同预算逐时备用回放（48 天总预算 {rr['shared_budget_mw_h']:.2f} MW·h，单小时上限 {rr['cap_mw']} MW）："
-         f"A 均匀备用供给覆盖 {st['A']['supply_coverage_pct']:.2f}%（缺口 {st['A']['gap_hours']}h / {st['A']['gap_mwh']:.2f} MWh）；"
-         f"B（20号点预测+均匀备用）覆盖 {st['B']['supply_coverage_pct']:.2f}%（缺口 {st['B']['gap_hours']}h / {st['B']['gap_mwh']:.2f} MWh）；"
-         f"C（同一 20号点预测+区间逐时备用）覆盖 {st['C']['supply_coverage_pct']:.2f}%（缺口 {st['C']['gap_hours']}h / {st['C']['gap_mwh']:.2f} MWh），"
-         f"相对 B 模拟缺口电量下降 {rr['b_to_c_gap_reduction_pct']:.2f}%、多覆盖 {rr['b_to_c_extra_covered_hours']} 小时。"),
+         f"无孪生＋均匀备用供给覆盖 {st['A']['supply_coverage_pct']:.2f}%（缺口 {st['A']['gap_hours']}h / {st['A']['gap_mwh']:.2f} MWh）；"
+         f"孪生校准＋均匀备用覆盖 {st['B']['supply_coverage_pct']:.2f}%（缺口 {st['B']['gap_hours']}h / {st['B']['gap_mwh']:.2f} MWh）；"
+         f"孪生校准＋区间备用覆盖 {st['C']['supply_coverage_pct']:.2f}%（缺口 {st['C']['gap_hours']}h / {st['C']['gap_mwh']:.2f} MWh），"
+         f"区间备用相对均匀备用模拟缺口电量下降 {rr['b_to_c_gap_reduction_pct']:.2f}%、多覆盖 {rr['b_to_c_extra_covered_hours']} 小时。"),
         '边界说明：48 天变化期回放与城市脉搏数据库四窗口成绩（平均 MAPE 1.367%）属于独立窗口口径，不可混拼；缺口为事后等预算历史模拟值，不等同于现实电网调度约束下的真实停电损失。',
     )
 

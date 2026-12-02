@@ -44,7 +44,13 @@ _PROJECT_SIGNALS = (
     '预测峰值', '负荷峰值', '负荷高峰', '用电高峰', '负荷构成', '用电构成',
     '未来24小时', '未来48小时', '未来72小时', ' mape', 'mape', 'mae', 'rmse',
     '覆盖率', '区间半宽', '相关性', '知识图谱', '本体', '实体关系',
+    '变化期', '峰值校正', '逐时备用', '区间备用', '历史回放',
 )
+_REPLAY_SIGNALS = (
+    '变化期', '封控期', '封控', '峰值校正', '逐时备用', '区间备用',
+    '历史回放', '回放效果', '48 天', '48天', '2019h2', 'cqr', '补充实验',
+)
+_FUTURE_FORECAST_SIGNALS = ('未来', '明天', '后天', '下周', '外推')
 _ENERGY_POLICY_SIGNALS = (
     '全社会用电量', '电力现货', '需求响应', '空调', '制冷阈值', '制热阈值',
     '电力系统', '负荷管理', '节能', '削峰',
@@ -290,6 +296,10 @@ def analyze_domain_semantics(
         entity = '巴拿马全国小时级电力负荷（CND 遥测 + 演化数字孪生）'
 
     # ---------- 时间识别 (Time) ----------
+    is_replay_query = (
+        any(k in lowered for k in _REPLAY_SIGNALS)
+        and not any(k in lowered for k in _FUTURE_FORECAST_SIGNALS)
+    )
     target_date = _extract_date(text)
     horizon_info = None
     time_mode = 'unspecified'
@@ -321,6 +331,12 @@ def analyze_domain_semantics(
             )
             unsupported_reasons.append(msg)
             hints.append(f'日期越界拦截：{msg}')
+    elif is_replay_query:
+        time_mode = 'historical_replay'
+        hints.append(
+            '负荷变化期 48 天独立历史回放查询（2020-03-26 至 2020-05-12，1,152 小时）；'
+            '该窗口为历史回放口径，非数据集末端未来外推，不应按 1–168h 外推上限拦截。'
+        )
     elif any(k in lowered for k in ('预测', '未来', '明天', '后天', '下周', '外推', '走势', '高峰', '峰值')):
         horizon_info = parse_forecast_horizon(text)
         if horizon_info.get('error'):
@@ -360,12 +376,14 @@ def analyze_domain_semantics(
         )
     )
     wants_table = bool(table_id) or any(k in lowered for k in ('上传表格', '这份表格', '这份数据', '分析表格'))
-    wants_peak = (not is_concept_only) and any(k in lowered for k in ('高峰', '峰值', '最高负荷', '预测', '走势', '回测', '对比实测'))
+    wants_peak = (not is_concept_only) and (not is_replay_query) and any(k in lowered for k in ('高峰', '峰值', '最高负荷', '预测', '走势', '回测', '对比实测'))
     wants_twin = (not is_concept_only) and any(k in lowered for k in ('孪生构成', '孪生分解', '孪生模拟构成', '构成', '分解', '人群', '设备', '谁在用', '孪生'))
     wants_sim = (not is_concept_only) and any(k in lowered for k in _SIMULATE_TRIGGERS)
-    wants_metrics = any(k in lowered for k in ('可信', '准确', '精度', 'mape', 'mae', 'rmse', '覆盖率', '成绩单', '四窗口'))
+    wants_metrics = any(k in lowered for k in ('可信', '准确', '精度', 'mape', 'mae', 'rmse', '覆盖率', '成绩单', '四窗口')) or (
+        is_replay_query and any(k in lowered for k in ('口径', '区别', '对比', '城市脉搏数据库'))
+    )
     wants_report = any(k in lowered for k in ('报告', '总结报告', '导出', '决策建议', '综合分析'))
-    wants_project_kb = is_concept_only or any(
+    wants_project_kb = is_concept_only or is_replay_query or any(
         k in lowered for k in (
             '申报书', 'readme', '输入特征', '几维', '消融', '物理先验', '气候', '审计',
             '封控', '变化期', '峰值校正', '备用', '缺口', '回放', '20号', '23号', 'cqr', '补充实验',
@@ -504,7 +522,7 @@ def analyze_domain_semantics(
                     pipeline.append({'tool': 'simulate_policy', 'args': {'delta': scenarios['deltas'][0], 'window': window, 'kind': kind}})
         if wants_metrics:
             pipeline.append({'tool': 'inspect_metrics', 'args': {}})
-        if wants_project_kb and not wants_kg and not pipeline:
+        if wants_project_kb and not wants_kg and (is_replay_query or not pipeline):
             pipeline.append({'tool': 'inspect_project_knowledge', 'args': {'topic': text[:150]}})
 
     if pipeline:

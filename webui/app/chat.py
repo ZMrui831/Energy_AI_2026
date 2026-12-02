@@ -324,12 +324,12 @@ class ChatEngine:
             st = rr['strategies']
             cqr = s['cqr_2019h2']
             return (f'补充实验（{s["start"][:10]} 至 {s["end_inclusive"][:10]}，{s["n_days"]} 天 / {s["n_hours"]} 小时负荷变化期历史回放）：'
-                    f'点预测 MAPE 从 A 无孪生 {pm["no_twin_mw"]["mape_pct"]:.3f}% 降至 19 号 {pm["service_twin_mw"]["mape_pct"]:.3f}% 再降至 B（20 号峰值校正）{pm["peak20_mw"]["mape_pct"]:.3f}%；'
+                    f'点预测 MAPE 从无孪生预测 {pm["no_twin_mw"]["mape_pct"]:.3f}% 降至数字孪生校准 {pm["peak20_mw"]["mape_pct"]:.3f}%；'
                     f'日峰值大小 MAE 从 {pm["no_twin_mw"]["peak_size_mae_mw"]:.2f} MW 降至 {pm["peak20_mw"]["peak_size_mae_mw"]:.2f} MW，峰值时刻偏差从 {pm["no_twin_mw"]["peak_time_error_h"]:.2f}h 降至 {pm["peak20_mw"]["peak_time_error_h"]:.2f}h。'
                     f'区间覆盖率方面，2019H2 独立归一化 CQR 为 {cqr["coverage_pct"]:.2f}%；48 天变化期滚动校准单侧 {ic["calibrated_one_sided"]["pct"]:.2f}%、双侧 {ic["calibrated_central"]["pct"]:.2f}%。'
                     f'在每日等预算（总计 {rr["shared_budget_mw_h"]:.2f} MW·h，上限 {rr["cap_mw"]} MW）逐时备用回放中，'
-                    f'B（20号+均匀备用）模拟缺口 {st["B"]["gap_mwh"]:.2f} MWh（{st["B"]["gap_hours"]}h），'
-                    f'C（同一20号+区间逐时备用）模拟缺口降至 {st["C"]["gap_mwh"]:.2f} MWh（{st["C"]["gap_hours"]}h），'
+                    f'孪生校准＋均匀备用模拟缺口 {st["B"]["gap_mwh"]:.2f} MWh（{st["B"]["gap_hours"]}h），'
+                    f'孪生校准＋区间备用模拟缺口降至 {st["C"]["gap_mwh"]:.2f} MWh（{st["C"]["gap_hours"]}h），'
                     f'模拟缺口下降 {rr["b_to_c_gap_reduction_pct"]:.2f}%、多覆盖 {rr["b_to_c_extra_covered_hours"]} 小时。'
                     '注意：该 48 天回放与城市脉搏数据库四窗口（1.367%）为独立窗口口径，缺口为历史模拟值，可通过 `/api/replay` 核查。'), False
         if intent == 'ablation':
@@ -436,14 +436,17 @@ class ChatEngine:
         return True
 
     def _result(self, intent: str, reply: str, mode: str) -> dict:
+        if self.qwen_ready:
+            model_status = 'Qwen2.5-0.5B-Instruct · 敏感事实已锁定'
+        elif self._load_error:
+            model_status = '本地规则引擎 · 离线可用'
+        else:
+            model_status = '本地规则引擎 · 加载中'
         return {
             'intent': intent,
             'reply': reply,
             'mode': mode,
-            'model_status': ('Qwen2.5-0.5B-Instruct · 敏感事实已锁定'
-                             if self.qwen_ready else
-                             ('确定性回答 · ' + self._load_error if self._load_error
-                              else '确定性回答 · Qwen 加载中')),
+            'model_status': model_status,
         }
 
     def _qwen(self, question: str, context: str) -> str:
